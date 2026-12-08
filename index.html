@@ -31,342 +31,254 @@ window.google={script:{get run(){return runner();}}};})();
 <style>
 :root{--bg:#FBF7F0;--line:#EADFCF;--ink:#2A2119;--muted:#6B5D50;--soft:#4E4237;--gold:#8C6510;--goldtxt:#7A570C;--cream:#F3E7CC;--dark:#2F261E;--dark2:#3E3329;--accent:#E0B95A}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0}
-p{margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0}
 a{color:var(--goldtxt)}
 .hidden{display:none!important}
-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 16px}
 .brand img{width:44px;height:44px;border-radius:50%}
-nav{display:flex;gap:2px;padding:0 8px 6px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:10px 12px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border-radius:10px;white-space:nowrap}
+nav{display:flex;gap:2px;padding:0 8px 6px;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border-radius:10px}
 nav a:hover{background:var(--bg)}
-nav a.dest{background:var(--dark);color:#fff;order:-1}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--goldtxt)}
-.sec{padding:40px 16px 8px;display:flex;flex-direction:column;gap:14px}
-.sec h2{font-size:30px;line-height:1.15}
-.lead{font-size:18px;color:var(--soft);max-width:62ch}
-.hero{position:relative;background:var(--dark);color:#F7F1E8;overflow:hidden}
-.hero .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,24,18,.25) 0%,rgba(31,24,18,.85) 70%)}
-.hero .txt{position:relative;padding:48px 16px 28px;display:flex;flex-direction:column;gap:14px;min-height:360px;justify-content:flex-end}
-.hero.confoto .txt{min-height:480px}
-.hero h1{font-size:38px;line-height:1.08;max-width:16ch}
-.hero p{font-size:18px;color:#EFE6D8;max-width:46ch}
-.botones{display:flex;flex-direction:column;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font-size:17px;font-weight:700;text-decoration:none;text-align:center;padding:8px 20px;border:none;font-family:inherit;cursor:pointer}
+.sec{padding:28px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.sec h2{font-size:28px;line-height:1.15}
+.hero{background:var(--dark);color:#F7F1E8;padding:28px 16px;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:36px;line-height:1.08}
+.hero img{width:100%;height:220px;object-fit:cover;border-radius:18px;display:block}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font-size:17px;font-weight:700;text-decoration:none;text-align:center;padding:8px 16px;border:none;font-family:inherit;cursor:pointer}
 .btn.acc{background:var(--accent);color:var(--ink)}
-.btn.ghost{border:1.5px solid rgba(247,241,232,.6);color:#F7F1E8;background:transparent;font-size:16px;min-height:50px}
+.btn.ghost{border:1.5px solid #8A7D6E;color:#F7F1E8;background:transparent;font-size:16px;min-height:50px}
 .btn.main{background:var(--gold);color:#fff}
 .btn.line{border:1.5px solid var(--gold);color:#6E4F0B;background:#fff;font-size:16px;min-height:50px}
 .btn.wa{background:#1F7A44;color:#fff;font-size:16px}
-.mas{font-weight:700;text-decoration:none;color:var(--goldtxt);display:inline-flex;align-items:center;gap:6px;min-height:44px}
-.mas:after{content:'→'}
-.quienes{display:grid;gap:18px}
-.quienes img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}
-.ejes{display:grid;gap:16px}
-.eje{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.eje img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E8DCC8}
-.eje .cuerpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
-.eje h3{font-size:21px;line-height:1.2}
-.eje .que{font-size:15px;color:var(--soft)}
-.eje .porque{font-size:15px;color:var(--ink);font-style:italic;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.semana{display:grid;gap:8px}
-.act{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:14px;align-items:center}
-.act .d{flex:none;width:76px;text-align:center;background:#FBF1DC;border-radius:10px;padding:6px 2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+.note{background:var(--cream);border-radius:14px;padding:14px;font-size:15px;color:#3A2C08}
+.act{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center}
+.act .d{flex:none;width:70px;text-align:center;background:#FBF1DC;border-radius:12px;padding:8px 2px}
 .act .d .dd{font-size:12px;font-weight:700;color:var(--goldtxt);text-transform:uppercase}
 .act .d .hh{font-size:13px;font-weight:700}
 .evento{background:var(--dark);color:#F7F1E8;border-radius:18px;overflow:hidden}
-.evento img{width:100%;display:block;max-height:460px;object-fit:cover}
+.evento img{width:100%;display:block;max-height:420px;object-fit:cover}
 .evento .t{padding:16px;display:flex;flex-direction:column;gap:6px}
-.hechos{display:grid;gap:14px}
-.hecho{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;font:inherit;text-align:left;color:inherit;cursor:pointer;width:100%;display:flex;flex-direction:column}
-.hecho img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E8DCC8}
-.hecho .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
-.vacio{background:#fff;border:1px dashed #CBBCA6;border-radius:16px;padding:18px;color:var(--muted)}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.thumb{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:none;border:none;padding:0;font:inherit;text-align:left;cursor:pointer}
+.thumb img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#E8DCC8}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .planta{background:var(--bg);border-radius:12px;padding:12px}
-.note{background:var(--cream);border-radius:14px;padding:14px;font-size:15px;color:#3A2C08}
 .check{display:flex;gap:10px;align-items:flex-start}
 .check:before{content:'';flex:none;width:16px;height:9px;margin-top:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
-.contact{margin-top:40px;padding:32px 16px 40px;background:var(--dark);color:#F7F1E8;display:flex;flex-direction:column;gap:12px}
+.contact{margin-top:28px;padding:28px 16px 40px;background:var(--dark);color:#F7F1E8;display:flex;flex-direction:column;gap:12px}
 .clink{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--dark2);color:#F7F1E8;text-decoration:none;font-weight:700}
 .clink span:last-child{color:#D9CCBA;font-weight:500;text-align:right}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CBBCA6;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CBBCA6;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink)}
 .chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.album{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;border-width:1px;padding:0;font:inherit;text-align:left;color:inherit;cursor:pointer;width:100%}
+.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:190px}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;background:#E8DCC8}
+.mosaic .big{grid-row:span 2}
+.mosaic .more{position:relative}
+.mosaic .more span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,33,25,.55);color:#fff;font-weight:700}
 .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .fotos a img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#E8DCC8}
-.loading{padding:80px 16px;text-align:center;color:var(--muted)}
-/* Conocé más */
-.cm-hero{background:var(--dark);color:#F7F1E8;padding:40px 16px 28px;display:flex;flex-direction:column;gap:12px}
-.cm-hero h1{font-size:34px;line-height:1.1}
-.cm-hero p{color:#E6DCCD;font-size:17px;max-width:56ch}
-.cm-indice{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff;scrollbar-width:none}
-.cm-sec{padding:32px 16px 4px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:120px}
-.cm-sec h2{font-size:26px;line-height:1.2}
-.cm-sec .txt{white-space:pre-line;color:var(--soft);max-width:66ch;font-size:16.5px}
-.valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.valor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.valor b{display:block;font-size:16px;margin-bottom:2px}
-.valor span{font-size:14px;color:var(--muted)}
-@media (min-width:760px){
-  .sec{padding:56px 24px 8px}
-  .hero .txt{padding:64px 32px 40px;min-height:420px}
-  .hero.confoto .txt{min-height:560px}
-  .hero h1{font-size:52px}
-  .botones{flex-direction:row}
-  .botones .btn{min-width:240px}
-  .quienes{grid-template-columns:1.1fr 1fr;align-items:center;gap:32px}
-  .ejes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .semana{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hechos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fotos{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .contact{padding:40px 32px 48px}
-  .cm-hero{padding:56px 32px 36px}
-  .cm-hero h1{font-size:44px}
-  .cm-sec{padding:40px 32px 4px}
-  .cm-indice{padding:14px 32px}
-  .valores{grid-template-columns:repeat(4,minmax(0,1fr))}
-  nav{padding:0;align-self:center}
-  nav a.dest{order:0}
-}
+.loading{padding:60px 16px;text-align:center;color:var(--muted)}
+.qs-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}
+.qs-lead{margin:0;font-size:18px;line-height:1.55;color:var(--ink)}
+.qs-bloques{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.qs-bloque{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.qs-bloque h3{margin:0 0 4px;font-size:17px;font-family:'Figtree',system-ui,sans-serif;font-weight:700}
+.qs-bloque p{margin:0;color:var(--soft);font-size:16px}
+.qs-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qs-fotos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#E8DCC8}
+@media (min-width:600px){.hero img{height:300px}.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="hbar">
-    <a class="brand" href="#" data-ir="inicio">
-      <img src="data:image/png;base64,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" alt="Logo de la Asociación Junta Progresista de Barrio Luján">
-      <div style="line-height:1.2"><div style="font-size:12px;color:var(--muted);font-weight:500">Asociación</div><div style="font-size:15px;font-weight:700">Junta Progresista de Barrio Luján</div></div>
-    </a>
-    <nav aria-label="Secciones">
-      <a href="#" data-ir="hacemos">Lo que hacemos</a>
-      <a href="#" data-ir="hechos">Hechos</a>
-      <a href="#" data-ir="conoce">Conocé más</a>
-      <a href="#" data-ir="contacto">Contacto</a>
-      <a class="dest" href="/reservar">Reservar salón</a>
-    </nav>
+  <div class="brand">
+    <img src="data:image/png;base64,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" alt="Logo de la Asociación Junta Progresista de Barrio Luján">
+    <div style="line-height:1.2"><div style="font-size:12px;color:var(--muted);font-weight:500">Asociación</div><div style="font-size:15px;font-weight:700">Junta Progresista de Barrio Luján</div></div>
   </div>
+  <nav aria-label="Secciones">
+    <a href="#" data-ir="quienes">Quiénes somos</a>
+    <a href="#" data-ir="actividades">Actividades</a>
+    <a href="#" data-ir="galeria">Galería</a>
+    <a href="/reservar">Salón</a>
+    <a href="#" data-ir="asociate">Asociate</a>
+    <a href="#" data-ir="contacto">Contacto</a>
+  </nav>
 </header>
 
 <div id="cargando" class="loading">Cargando…</div>
 
 <main id="vInicio" class="hidden">
-  <section class="hero" id="hero">
-    <img id="portada" class="foto hidden" alt="Vecinos de Barrio Luján en una actividad de la Junta">
-    <div class="velo hidden" id="velo"></div>
-    <div class="txt">
-      <span class="eyebrow" style="color:var(--accent)" id="ubicacion"></span>
-      <h1>Vecinos trabajando por el barrio</h1>
-      <p>Actividades gratuitas, espacios públicos cuidados y un salón comunal que sostiene el trabajo de todos.</p>
-      <div class="botones">
-        <a class="btn acc" href="/reservar">Reservar el salón comunal</a>
-        <a class="btn ghost" href="#" data-ir="hacemos">Conocé lo que hacemos</a>
-      </div>
-    </div>
+  <section class="hero">
+    <img id="portada" class="hidden" alt="Vecinos de Barrio Luján en una actividad de la Junta">
+    <span class="eyebrow" style="color:var(--accent)" id="ubicacion"></span>
+    <h1>Vecinos trabajando por el barrio</h1>
+    <p style="margin:0;font-size:17px;color:#E6DCCD">Actividades gratuitas para niños y adultos mayores, campañas para la comunidad y el salón comunal para tus eventos.</p>
+    <a class="btn acc" href="/reservar">Reservar el salón comunal</a>
+    <a class="btn ghost" href="#" data-ir="actividades">Ver actividades</a>
   </section>
 
   <section class="sec" id="quienes">
-    <div class="quienes">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <span class="eyebrow">Quiénes somos</span>
-        <h2>Somos vecinos. Somos comunidad. Somos Barrio Luján.</h2>
-        <p class="lead" id="qsTexto1"></p>
-        <p class="lead" id="qsTexto2"></p>
-        <a class="mas" href="#" data-ir="conoce">Conocé más sobre nuestra Asociación</a>
-      </div>
-      <img id="fotoJunta" class="hidden" alt="Integrantes de la Junta Progresista en una actividad comunitaria">
+    <span class="eyebrow">Quiénes somos</span>
+    <h2>Somos vecinos. Somos comunidad. Somos Barrio Luján.</h2>
+    <img id="fotoJunta" class="qs-foto hidden" alt="Integrantes de la Junta Progresista de Barrio Luján en una actividad comunitaria">
+    <p class="qs-lead" id="qs1"></p>
+    <p class="qs-lead" id="qs2"></p>
+    <div class="qs-bloques">
+      <div class="qs-bloque"><h3>Trabajamos ad honorem</h3><p id="qsVoluntariado"></p></div>
+      <div class="qs-bloque"><h3>Por qué nos involucramos</h3><p id="qsPorque"></p></div>
+      <div class="qs-bloque"><h3>Lo que buscamos para el barrio</h3><p id="qsBuscamos"></p></div>
+      <div class="qs-bloque"><h3>Cómo se sostiene nuestro trabajo</h3><p id="qsSostiene"></p></div>
     </div>
-  </section>
-
-  <section class="sec" id="hacemos">
-    <span class="eyebrow">Lo que hacemos</span>
-    <h2>Así trabajamos por el barrio</h2>
-    <div class="ejes" id="ejes"></div>
+    <div class="qs-fotos hidden" id="qsFotos"></div>
   </section>
 
   <section class="sec" id="actividades">
-    <span class="eyebrow">Esta semana</span>
-    <h2>Abierto para todos los vecinos</h2>
-    <div class="semana" id="listaAct"></div>
+    <span class="eyebrow">Actividades</span>
+    <h2>Cada semana en el barrio</h2>
+    <div id="listaAct" style="display:flex;flex-direction:column;gap:10px"></div>
     <div id="bloqueEventos" class="hidden" style="display:flex;flex-direction:column;gap:12px">
-      <h3 style="margin:16px 0 0;font-size:22px">Próximos eventos</h3>
+      <h3 style="margin:16px 0 0;font-size:18px">Próximos eventos</h3>
       <div id="listaEventos" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
   </section>
 
-  <section class="sec" id="hechos">
-    <span class="eyebrow">Nuestro trabajo</span>
-    <h2>El compromiso se demuestra con hechos</h2>
-    <div class="hechos" id="logros"></div>
-    <div class="vacio hidden" id="logrosVacio">Muy pronto vamos a compartir aquí fotos de lo que hemos hecho en el barrio, con lo que significó para la comunidad.</div>
-    <a class="btn line hidden" id="verGaleria" href="#" data-ir="galeria" style="align-self:flex-start">Ver todo lo que hemos hecho</a>
+  <section class="sec hidden" id="bloqueLogros">
+    <span class="eyebrow">Lo que hemos hecho</span>
+    <h2>Trabajo que se ve en el barrio</h2>
+    <div class="grid2" id="logros"></div>
+    <a class="btn line" href="#" data-ir="galeria">Ver toda la galería</a>
   </section>
 
-  <section class="sec" id="salon">
+  <section class="sec">
     <div class="card">
       <span class="eyebrow">Salón comunal</span>
-      <h2 style="font-size:28px">Hacé tu evento en el salón del barrio</h2>
-      <div class="grid2">
+      <h2 style="font-size:26px">Hacé tu evento en el salón del barrio</h2>
+      <div class="grid2" style="gap:8px">
         <div class="planta"><b>Planta baja</b><div style="font-size:13px;color:var(--muted)">Hasta 40 personas</div><div style="font-size:20px;font-weight:700;margin-top:4px" id="pBaja"></div></div>
         <div class="planta"><b>Planta alta</b><div style="font-size:13px;color:var(--muted)">Hasta 60 personas</div><div style="font-size:20px;font-weight:700;margin-top:4px" id="pAlta"></div></div>
       </div>
-      <p style="font-size:14px;color:var(--soft)">6 horas de actividad + 4 de cortesía. Precio especial para asociados. Entre semana el salón tiene clases en la tarde y noche: esos días se alquila medio día, en la mañana.</p>
-      <div class="note">Cada alquiler del salón ayuda a mantener gratis las actividades para niños, jóvenes y adultos mayores. <a href="#" data-ir="conoce" data-sec="cm-salon" style="font-weight:700">Por qué</a></div>
+      <p style="margin:0;font-size:14px;color:var(--soft)">6 horas de actividad + 4 de cortesía. Precio especial para asociados. De lunes a jueves el salón tiene clases en la tarde y noche: esos días se alquila medio día, en la mañana.</p>
       <a class="btn main" href="/reservar">Ver disponibilidad y reservar</a>
-      <p style="font-size:14px;color:var(--soft);text-align:center">¿Sos de una organización que trabaja con la Junta? <a href="/prestamo" style="font-weight:700">Pedí el salón prestado</a></p>
+      <p style="margin:0;font-size:14px;color:var(--soft);text-align:center">¿Sos de una organización que trabaja con la Junta? <a href="/prestamo" style="font-weight:700">Pedí el salón prestado</a></p>
     </div>
   </section>
 
   <section class="sec" id="asociate">
     <span class="eyebrow">Asociate</span>
     <h2>Sumate a la Junta</h2>
-    <p class="lead">Ser asociado es tener voz en lo que pasa en el barrio.</p>
+    <p style="margin:0;color:var(--soft)">Ser asociado es tener voz en lo que pasa en el barrio.</p>
     <div style="display:flex;flex-direction:column;gap:10px" id="beneficios"></div>
     <div class="card hidden" id="reqCard" style="padding:14px;border-radius:14px;gap:6px"><b>Requisitos</b><div style="font-size:14px;color:var(--soft);white-space:pre-line" id="requisitos"></div></div>
-    <a class="btn wa waAsoc" href="#" target="_blank" style="align-self:stretch">Quiero asociarme</a>
+    <a class="btn wa" id="waAsoc" href="#" target="_blank">Quiero asociarme</a>
   </section>
-</main>
 
-<main id="vConoce" class="hidden">
-  <section class="cm-hero">
-    <span class="eyebrow" style="color:var(--accent)">Nuestra Asociación</span>
-    <h1>Conocé más sobre nuestra Asociación</h1>
-    <p>Quiénes somos, cómo trabajamos y cómo se sostiene el trabajo voluntario de la Junta Progresista de Barrio Luján.</p>
-  </section>
-  <nav class="cm-indice" aria-label="Temas" id="cmIndice"></nav>
-  <div id="cmSecciones"></div>
-  <section class="cm-sec" id="cm-participar">
-    <h2>Cómo participar</h2>
-    <p class="txt" id="cmParticipar"></p>
-    <a class="btn wa waAsoc" href="#" target="_blank">Quiero asociarme</a>
-    <a class="btn line" href="#" data-ir="inicio">Volver al inicio</a>
+  <section class="contact" id="contacto">
+    <h2 style="font-size:26px">Contacto</h2>
+    <div id="contactos" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:16px;border-top:1px solid #4A3D31">
+      <img src="data:image/png;base64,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" alt="" style="width:36px;height:36px;border-radius:50%">
+      <span style="font-size:13px;color:#D9CCBA">Asociación Junta Progresista de Barrio Luján</span>
+    </div>
+    <div style="font-size:12px;color:#A8988A">Desarrollado por <a href="https://wa.me/50660233647?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20la%20Junta%20Progresista%20de%20Barrio%20Luj%C3%A1n%20y%20me%20interesa%20saber%20c%C3%B3mo%20Bulab%20puede%20crear%20una%20aplicaci%C3%B3n%20para%20mi%20negocio%20u%20organizaci%C3%B3n." target="_blank" rel="noopener" style="color:#D9CCBA;font-weight:700">Bulab</a></div>
   </section>
 </main>
 
 <main id="vGaleria" class="hidden">
-  <div id="galLista" class="sec" style="padding-top:28px">
-    <span class="eyebrow">Nuestro trabajo</span>
-    <h1 style="font-size:32px;line-height:1.1">El compromiso se demuestra con hechos</h1>
-    <p class="lead">Lo que hemos hecho en Barrio Luján y lo que significó para la comunidad.</p>
+  <div id="galLista" class="sec" style="padding-top:20px">
+    <h1 style="font-size:30px;line-height:1.1">Lo que hemos hecho</h1>
+    <p style="margin:0;color:var(--soft)">Un registro de las actividades de la Junta en Barrio Luján.</p>
     <div class="chips" id="anios" role="group" aria-label="Filtrar por año"></div>
-    <div class="hechos" id="albumes"></div>
+    <div id="albumes" style="display:flex;flex-direction:column;gap:14px"></div>
     <p id="galVacia" class="hidden" style="color:var(--muted)">Pronto vamos a publicar fotos de nuestras actividades.</p>
-    <a class="btn line" href="#" data-ir="inicio" style="align-self:flex-start">Volver al inicio</a>
+    <a class="btn line" href="#" data-ir="inicio">Volver al inicio</a>
   </div>
-  <div id="galAlbum" class="sec hidden" style="padding-top:20px">
-    <button class="mas" id="volverAlb" style="border:none;background:none;padding:0;font:inherit;font-weight:700;cursor:pointer;align-self:flex-start">‹ Todo lo que hemos hecho</button>
+  <div id="galAlbum" class="sec hidden" style="padding-top:16px">
+    <button class="btn line" id="volverAlb" style="align-self:flex-start;min-height:44px;border:none;padding:0;background:none;font-size:15px">‹ Todos los álbumes</button>
     <div class="eyebrow" id="albFecha"></div>
-    <h1 style="font-size:30px;line-height:1.15" id="albTitulo"></h1>
-    <p class="lead" style="white-space:pre-line" id="albTexto"></p>
+    <h1 style="font-size:28px;line-height:1.15" id="albTitulo"></h1>
+    <p style="margin:0;color:var(--soft);white-space:pre-line" id="albTexto"></p>
     <div class="fotos" id="albFotos"></div>
   </div>
 </main>
-
-<section class="contact hidden" id="contacto">
-  <h2 style="font-size:28px">Contacto</h2>
-  <div id="contactos" style="display:flex;flex-direction:column;gap:10px;max-width:560px"></div>
-  <div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:16px;border-top:1px solid #4A3D31">
-    <img src="data:image/png;base64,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" alt="" style="width:36px;height:36px;border-radius:50%">
-    <span style="font-size:13px;color:#D9CCBA">Asociación Junta Progresista de Barrio Luján</span>
-  </div>
-    <div style="font-size:12px;color:#A8988A">Desarrollado por <a href="https://wa.me/50660233647?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20la%20Junta%20Progresista%20de%20Barrio%20Luj%C3%A1n%20y%20me%20interesa%20saber%20c%C3%B3mo%20Bulab%20puede%20crear%20una%20aplicaci%C3%B3n%20para%20mi%20negocio%20u%20organizaci%C3%B3n." target="_blank" rel="noopener" style="color:#D9CCBA;font-weight:700">Bulab</a></div>
-</section>
 </div>
 
 <script>
 var D=null, ANIO='Todos';
+/* Textos de "Quiénes somos". Se cambian en la hoja, pestaña Contenido (si la celda está vacía, se usa este). */
+var QS={
+  quienes1:'Somos la Junta Progresista de Barrio Luján, una asociación de vecinos que trabaja de manera voluntaria y ad honorem para fortalecer nuestra comunidad.',
+  quienes2:'Creemos que un barrio mejor se construye con participación, compromiso y acciones que generen oportunidades para las personas que lo habitan.',
+  voluntariado:'Ninguna persona de la Junta recibe pago por este trabajo. Damos nuestro tiempo libre porque creemos en lo que hacemos y porque este también es nuestro barrio.',
+  porque:'Porque aquí vivimos, aquí crecen nuestros hijos y aquí viven nuestros padres. Preferimos ser parte de la solución antes que esperar a que otros cambien el barrio por nosotros.',
+  buscamos:'Un Barrio Luján seguro, limpio y unido: con parques llenos de vida, actividades para todas las edades y vecinos que se conocen y se apoyan.',
+  sostenibilidad:'Nos sostenemos solo con recursos propios: el alquiler del salón comunal y del parqueo de la Asociación. Cada vez que alguien alquila el salón, ayuda a que las actividades para niños y adultos mayores sigan siendo gratis.'
+};
 function $(i){ return document.getElementById(i); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function col(n){ return '₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
 function telFmt(t){ return String(t).replace(/(\d{4})(\d{4})$/,'$1-$2'); }
 
-/* Textos por defecto. Si la hoja "Contenido" tiene la misma clave con texto, se usa el de la hoja. */
-var TEXTOS={
-  quienes1:'Somos la Junta Progresista de Barrio Luján, una asociación de vecinos que trabaja de manera voluntaria y ad honorem para fortalecer nuestra comunidad.',
-  quienes2:'Creemos que un barrio mejor se construye con participación, compromiso y acciones que generen oportunidades para las personas que lo habitan.',
-  historia:'La Junta Progresista de Barrio Luján es una asociación de vecinos constituida bajo la Ley de Asociaciones (Ley 218), antes de que existieran las asociaciones de desarrollo comunal de DINADECO. Por eso no es una asociación de desarrollo: es una organización independiente, que se sostiene con sus propios recursos.\n\nDesde entonces, distintas generaciones de vecinos han asumido la tarea de cuidar el barrio, administrar el salón comunal y organizar actividades para toda la comunidad.',
-  razon:'Existimos para que Barrio Luján sea un lugar donde las familias quieran vivir: con espacios públicos cuidados, actividades que unan a los vecinos y oportunidades para niños, jóvenes y personas adultas mayores.',
-  valores:'Participación|Las decisiones del barrio se toman entre vecinos.\nTransparencia|Rendimos cuentas de cada colón en asamblea.\nSolidaridad|Abrimos espacios para quien más lo necesita.\nCompromiso|Trabajamos con constancia, aunque nadie nos pague por hacerlo.',
-  voluntariado:'Las personas que integran la Junta no reciben salario ni pago por su trabajo. Lo hacen ad honorem, en su tiempo libre, porque viven en el barrio y quieren verlo mejor.\n\nEse trabajo voluntario es lo que permite que el dinero de la Asociación se destine por completo a la comunidad.',
-  organizacion:'La Asociación está dirigida por una junta directiva de siete integrantes y un fiscal, electos cada dos años en la asamblea general de asociados.\n\nLa Junta se reúne dos veces al mes, de forma presencial o virtual. Ahí se planifican las actividades, se aprueban los préstamos del salón y se revisan las cuentas.',
-  sostenibilidad:'La Asociación funciona solo con recursos propios: el alquiler del salón comunal y de otra propiedad de la Asociación que se alquila como parqueo.\n\nCon esos ingresos se pagan el mantenimiento del salón, los servicios y los materiales de las actividades gratuitas.',
-  salon:'El salón comunal es el corazón del trabajo de la Junta. Entre semana recibe clases y actividades gratuitas para niños, jóvenes y personas adultas mayores. Los fines de semana se alquila para eventos.\n\nCada alquiler ayuda a mantener gratis esas actividades. Además, la Junta presta el salón sin costo a organizaciones que trabajan por la comunidad, como la Comisión de Seguridad, la Comisión de Emergencia, Guías y Scouts y Aprosan.',
-  logros:'Entre los proyectos y actividades que desarrollamos están el festival navideño, las campañas de castración, las ferias de empleo, las jornadas de embellecimiento del barrio, las clases gratuitas de baile para niños, el equipo de fútbol de los sábados y las actividades para personas adultas mayores.',
-  participar:'Hay muchas formas de ser parte:\n• Asociate y participá con voz y voto en la asamblea general.\n• Sumate como voluntario en el festival navideño, las campañas o las jornadas del barrio.\n• Participá en las actividades gratuitas y traé a tus vecinos.\n• Si sos parte de una organización comunal, podés pedir el salón prestado para actividades de beneficio para la comunidad.'
-};
-var EJES=[
-  {titulo:'Cuidamos nuestros espacios públicos',descripcion:'Organizamos jornadas de limpieza y embellecimiento de parques, canchas y zonas verdes del barrio.',porque:'Trabajamos para que nuestros parques y canchas sean lugares seguros, agradables y llenos de vida, donde las familias puedan compartir y disfrutar.'},
-  {titulo:'Impulsamos oportunidades para nuestros niños y jóvenes',descripcion:'Clases gratuitas de baile para niños, equipo de fútbol los sábados y actividades culturales en el salón comunal.',porque:'Promovemos actividades que les permitan desarrollar sus talentos, aprender y encontrar espacios positivos para crecer.'},
-  {titulo:'Acompañamos a nuestras personas adultas mayores',descripcion:'Cada miércoles, ejercicios de bajo impacto y manualidades gratuitas en el salón comunal.',porque:'Creemos que compartir, aprender y mantenerse activo es fundamental para el bienestar y la calidad de vida.'},
-  {titulo:'Fortalecemos la participación comunitaria',descripcion:'Festival navideño, ferias de empleo, campañas de castración y asambleas donde los vecinos deciden.',porque:'Buscamos que los vecinos se involucren, aporten ideas y sean parte de las decisiones que ayudan a mejorar nuestro barrio.'}
-];
-var SECCIONES=[['cm-historia','Nuestra historia','historia'],['cm-razon','Nuestra razón de ser','razon'],['cm-valores','Nuestros valores','valores'],['cm-voluntariado','Trabajo voluntario y ad honorem','voluntariado'],['cm-organizacion','Cómo nos organizamos','organizacion'],['cm-sostenibilidad','Cómo se sostiene nuestro trabajo','sostenibilidad'],['cm-salon','El papel del salón comunal','salon'],['cm-logros','Logros y proyectos','logros']];
-function texto(k){ var t=D&&D.contenido.textos||{}; return (t[k]&&String(t[k]).trim())||TEXTOS[k]||''; }
-
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-ir]'); if(!a) return; e.preventDefault(); ir(a.getAttribute('data-ir'),a.getAttribute('data-sec'));
+  var a=e.target.closest('[data-ir]'); if(!a) return; e.preventDefault(); ir(a.getAttribute('data-ir'));
 });
-window.addEventListener('hashchange',function(){ if(D) desdeHash(); });
 
-function vista(v){ ['vInicio','vConoce','vGaleria'].forEach(function(x){ $(x).classList.toggle('hidden',x!==v); }); }
-function bajarA(id){ var el=$(id); if(!el) return; var y=el.getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo({top:y,behavior:'smooth'}); }
-function ir(dest,sec){
-  if(dest==='galeria'){ vista('vGaleria'); $('galAlbum').classList.add('hidden'); $('galLista').classList.remove('hidden'); history.replaceState(null,'','#galeria'); window.scrollTo(0,0); return; }
-  if(dest==='conoce'){ vista('vConoce'); history.replaceState(null,'','#conoce'); window.scrollTo(0,0); if(sec) setTimeout(function(){ bajarA(sec); },50); return; }
-  if(dest==='contacto'){ bajarA('contacto'); return; }
-  vista('vInicio'); history.replaceState(null,'',location.pathname+location.search);
+function ir(dest){
+  if(dest==='galeria'){ $('vInicio').classList.add('hidden'); $('vGaleria').classList.remove('hidden'); $('galAlbum').classList.add('hidden'); $('galLista').classList.remove('hidden'); window.scrollTo(0,0); return; }
+  $('vGaleria').classList.add('hidden'); $('vInicio').classList.remove('hidden');
   if(dest==='inicio'){ window.scrollTo(0,0); return; }
-  setTimeout(function(){ bajarA(dest); },30);
+  var el=$(dest); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo({top:y,behavior:'smooth'}); }
 }
-function desdeHash(){ var h=location.hash.slice(1); if(h==='conoce'||h==='galeria') ir(h); else if(h&&$(h)) ir(h); }
 
 google.script.run.withSuccessHandler(pintar).withFailureHandler(function(){ $('cargando').textContent='No pudimos cargar la página. Intentá de nuevo en un momento.'; }).obtenerInicio();
 
 function pintar(d){
   D=d; var c=d.contenido;
-  $('cargando').classList.add('hidden'); $('vInicio').classList.remove('hidden'); $('contacto').classList.remove('hidden');
-  if(c.portada){ $('portada').src=c.portada; $('portada').classList.remove('hidden'); $('velo').classList.remove('hidden'); $('hero').classList.add('confoto'); }
+  $('cargando').classList.add('hidden'); $('vInicio').classList.remove('hidden');
+  if(c.portada){ $('portada').src=c.portada; $('portada').classList.remove('hidden'); }
   $('ubicacion').textContent=c.ubicacion||'';
-  $('qsTexto1').textContent=texto('quienes1'); $('qsTexto2').textContent=texto('quienes2');
+  var T=c.textos||{}; function tx(k){ return (T[k]&&String(T[k]).trim())||QS[k]; }
+  $('qs1').textContent=tx('quienes1'); $('qs2').textContent=tx('quienes2');
+  $('qsVoluntariado').textContent=tx('voluntariado'); $('qsPorque').textContent=tx('porque');
+  $('qsBuscamos').textContent=tx('buscamos'); $('qsSostiene').textContent=tx('sostenibilidad');
   if(c.fotoJunta){ $('fotoJunta').src=c.fotoJunta; $('fotoJunta').classList.remove('hidden'); }
-
-  var ejes=(d.ejes&&d.ejes.length)?d.ejes:EJES;
-  $('ejes').innerHTML=ejes.map(function(x){
-    return '<article class="eje">'+(x.foto?'<img loading="lazy" src="'+esc(x.foto)+'" alt="'+esc(x.titulo)+'">':'')+
-      '<div class="cuerpo"><h3>'+esc(x.titulo)+'</h3>'+(x.descripcion?'<p class="que">'+esc(x.descripcion)+'</p>':'')+(x.porque?'<p class="porque">«'+esc(x.porque)+'»</p>':'')+'</div></article>';
-  }).join('');
+  if(c.fotosQuienes&&c.fotosQuienes.length){ $('qsFotos').innerHTML=c.fotosQuienes.map(function(f){ return '<img loading="lazy" src="'+esc(f)+'" alt="Trabajo comunitario de la Junta en Barrio Luján">'; }).join(''); $('qsFotos').classList.remove('hidden'); }
 
   $('actividades').classList.toggle('hidden', !d.actividades.length && !d.eventos.length);
   $('listaAct').innerHTML=d.actividades.map(function(a){
     return '<article class="act"><div class="d"><div class="dd">'+esc(a.dia||'Consultar')+'</div>'+(a.hora?'<div class="hh">'+esc(a.hora)+'</div>':'')+'</div><div style="flex:1;min-width:0"><div style="font-weight:700">'+esc(a.nombre)+'</div><div style="font-size:14px;color:var(--muted)">'+esc(a.detalle)+'</div></div></article>';
   }).join('');
+
   if(d.eventos.length){
     $('bloqueEventos').classList.remove('hidden');
     $('listaEventos').innerHTML=d.eventos.map(function(e){
-      return '<article class="evento">'+(e.afiche?'<img src="'+esc(e.afiche)+'" alt="Afiche: '+esc(e.titulo)+'">':'')+'<div class="t"><div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em">'+esc(e.fechaTexto)+(e.lugar?' · '+esc(e.lugar):'')+'</div><div style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">'+esc(e.titulo)+'</div>'+(e.descripcion?'<div style="font-size:15px;color:#E6DCCD">'+esc(e.descripcion)+'</div>':'')+'</div></article>';
+      return '<article class="evento">'+(e.afiche?'<img src="'+esc(e.afiche)+'" alt="Afiche: '+esc(e.titulo)+'">':'')+'<div class="t"><div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em">'+esc(e.fechaTexto)+(e.lugar?' · '+esc(e.lugar):'')+'</div><div style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">'+esc(e.titulo)+'</div>'+(e.descripcion?'<div style="font-size:15px;color:#D9CCBA;white-space:pre-line">'+esc(e.descripcion)+'</div>':'')+'</div></article>';
     }).join('');
   }
 
-  $('logros').innerHTML=d.albumes.slice(0,4).map(function(a,i){ return tarjetaHecho(a,i,'data-alb'); }).join('');
-  $('logrosVacio').classList.toggle('hidden',d.albumes.length>0);
-  $('verGaleria').classList.toggle('hidden',d.albumes.length<=4);
-  document.querySelectorAll('[data-alb]').forEach(function(b){ b.onclick=function(){ ir('galeria'); abrirAlbum(+this.getAttribute('data-alb')); }; });
+  if(d.albumes.length){
+    $('bloqueLogros').classList.remove('hidden');
+    $('logros').innerHTML=d.albumes.slice(0,4).map(function(a,i){
+      return '<button class="thumb" data-alb="'+i+'"><img src="'+esc(a.fotos[0])+'" alt="'+esc(a.titulo)+'"><b style="font-size:14px;line-height:1.25">'+esc(a.titulo)+'</b><span style="font-size:12px;color:var(--muted)">'+esc(a.fecha)+'</span></button>';
+    }).join('');
+  }
 
   $('pBaja').textContent=col(d.precios.baja); $('pAlta').textContent=col(d.precios.alta);
   var ben=['<b>Voz y voto</b> en la asamblea general, donde se elige la Junta.','<b>'+col(d.precios.alta-d.precios.altaAsoc)+' menos</b> en el alquiler del salón comunal.'];
   if(c.beneficioExtra) ben.push(esc(c.beneficioExtra));
   $('beneficios').innerHTML=ben.map(function(b){ return '<div class="check"><span>'+b+'</span></div>'; }).join('');
   if(c.requisitos){ $('reqCard').classList.remove('hidden'); $('requisitos').textContent=c.requisitos; }
-  var wa='https://wa.me/506'+d.whatsapp+'?text='+encodeURIComponent('Hola, quiero información para asociarme a la Junta Progresista de Barrio Luján.');
-  document.querySelectorAll('.waAsoc').forEach(function(a){ a.href=wa; });
+  $('waAsoc').href='https://wa.me/506'+d.whatsapp+'?text='+encodeURIComponent('Hola, quiero información para asociarme a la Junta Progresista de Barrio Luján.');
 
   var ct=[['https://wa.me/506'+d.whatsapp,'WhatsApp',telFmt(d.whatsapp)]];
   if(c.facebook) ct.push([c.facebook,'Facebook','Ver página']);
@@ -374,27 +286,9 @@ function pintar(d){
   if(c.direccion||c.mapa) ct.push([c.mapa||'#','Cómo llegar al salón',c.direccion||'Ver mapa']);
   $('contactos').innerHTML=ct.map(function(x){ return '<a class="clink" href="'+esc(x[0])+'" target="_blank"><span>'+esc(x[1])+'</span><span>'+esc(x[2])+'</span></a>'; }).join('');
 
-  pintarConoce(); pintarGaleria(); desdeHash();
-}
-
-function tarjetaHecho(a,i,attr){
-  return '<button class="hecho" '+attr+'="'+i+'"><img loading="lazy" src="'+esc(a.fotos[0])+'" alt=""><div class="t"><div class="eyebrow">'+esc(a.fecha)+'</div><div style="font-size:19px;font-weight:700;line-height:1.25">'+esc(a.titulo)+'</div>'+(a.resumen?'<div style="font-size:15px;color:var(--soft)">'+esc(a.resumen)+'</div>':'')+'</div></button>';
-}
-
-function pintarConoce(){
-  var secs=SECCIONES.filter(function(s){ return texto(s[2]); });
-  $('cmIndice').innerHTML=secs.concat([['cm-participar','Cómo participar']]).map(function(s){ return '<a class="chip" href="#" data-ir="conoce" data-sec="'+s[0]+'">'+esc(s[1])+'</a>'; }).join('');
-  $('cmSecciones').innerHTML=secs.map(function(s){
-    var t=texto(s[2]), cuerpo;
-    if(s[2]==='valores'){
-      cuerpo='<div class="valores">'+t.split('\n').filter(Boolean).map(function(l){ var p=l.split('|'); return '<div class="valor"><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span></div>'; }).join('')+'</div>';
-    } else cuerpo='<p class="txt">'+esc(t)+'</p>';
-    if(s[2]==='logros'&&D.albumes.length) cuerpo+='<div class="hechos" style="margin-top:8px">'+D.albumes.slice(0,4).map(function(a,i){ return tarjetaHecho(a,i,'data-albc'); }).join('')+'</div>';
-    if(s[2]==='salon') cuerpo+='<a class="btn main" href="'+document.querySelector('.btn.main').getAttribute('href')+'" style="align-self:flex-start">Ver disponibilidad del salón</a>';
-    return '<section class="cm-sec" id="'+s[0]+'"><h2>'+esc(s[1])+'</h2>'+cuerpo+'</section>';
-  }).join('');
-  $('cmParticipar').textContent=texto('participar');
-  document.querySelectorAll('[data-albc]').forEach(function(b){ b.onclick=function(){ ir('galeria'); abrirAlbum(+this.getAttribute('data-albc')); }; });
+  pintarGaleria();
+  document.querySelectorAll('[data-alb]').forEach(function(b){ b.onclick=function(){ ir('galeria'); abrirAlbum(+this.getAttribute('data-alb')); }; });
+  if(location.hash==='#galeria') ir('galeria');
 }
 
 function pintarGaleria(){
@@ -403,7 +297,11 @@ function pintarGaleria(){
   $('anios').querySelectorAll('[data-y]').forEach(function(b){ b.onclick=function(){ ANIO=this.getAttribute('data-y'); pintarGaleria(); }; });
   var lista=D.albumes.map(function(a,i){ return [a,i]; }).filter(function(x){ return ANIO==='Todos'||x[0].anio===ANIO; });
   $('galVacia').classList.toggle('hidden',D.albumes.length>0);
-  $('albumes').innerHTML=lista.map(function(x){ return tarjetaHecho(x[0],x[1],'data-ab'); }).join('');
+  $('albumes').innerHTML=lista.map(function(x){ var a=x[0], f=a.fotos;
+    return '<button class="album" data-ab="'+x[1]+'"><div class="mosaic"><img class="big" src="'+esc(f[0])+'" alt="">'+
+      '<img src="'+esc(f[1]||f[0])+'" alt="">'+'<div class="more"><img src="'+esc(f[2]||f[0])+'" alt="">'+(f.length>3?'<span>+'+(f.length-3)+'</span>':'')+'</div></div>'+
+      '<div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px"><div class="eyebrow">'+esc(a.fecha)+'</div><div style="font-size:18px;font-weight:700">'+esc(a.titulo)+'</div>'+(a.resumen?'<div style="font-size:14px;color:var(--soft)">'+esc(a.resumen)+'</div>':'')+'</div></button>';
+  }).join('');
   $('albumes').querySelectorAll('[data-ab]').forEach(function(b){ b.onclick=function(){ abrirAlbum(+this.getAttribute('data-ab')); }; });
 }
 
