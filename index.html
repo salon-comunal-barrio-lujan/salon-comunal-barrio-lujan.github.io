@@ -95,6 +95,10 @@ nav a:hover{background:var(--bg)}
 .qs-bloque h3{margin:0 0 4px;font-size:17px;font-family:'Figtree',system-ui,sans-serif;font-weight:700}
 .qs-bloque p{margin:0;color:var(--soft);font-size:16px}
 .qs-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qs-mas{display:flex;flex-direction:column;gap:14px}
+.qs-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;color:#6E4F0B;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.qs-btn:after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.qs-btn[aria-expanded="true"]:after{transform:rotate(-135deg) translateY(-2px)}
 .qs-fotos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#E8DCC8}
 @media (min-width:600px){.hero img{height:300px}.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -133,6 +137,7 @@ nav a:hover{background:var(--bg)}
     <h2>Somos vecinos. Somos comunidad. Somos Barrio Luján.</h2>
     <img id="fotoJunta" class="qs-foto hidden" alt="Integrantes de la Junta Progresista de Barrio Luján en una actividad comunitaria">
     <p class="qs-lead" id="qs1"></p>
+    <div class="qs-mas hidden" id="qsMas">
     <p class="qs-lead" id="qs2"></p>
     <div class="qs-bloques">
       <div class="qs-bloque"><h3>Trabajamos ad honorem</h3><p id="qsVoluntariado"></p></div>
@@ -141,6 +146,8 @@ nav a:hover{background:var(--bg)}
       <div class="qs-bloque"><h3>Cómo se sostiene nuestro trabajo</h3><p id="qsSostiene"></p></div>
     </div>
     <div class="qs-fotos hidden" id="qsFotos"></div>
+    </div>
+    <button class="qs-btn" id="qsBtn" aria-expanded="false" aria-controls="qsMas">Conocé más sobre nosotros</button>
   </section>
 
   <section class="sec" id="actividades">
@@ -251,6 +258,7 @@ function pintar(d){
   $('qs1').textContent=tx('quienes1'); $('qs2').textContent=tx('quienes2');
   $('qsVoluntariado').textContent=tx('voluntariado'); $('qsPorque').textContent=tx('porque');
   $('qsBuscamos').textContent=tx('buscamos'); $('qsSostiene').textContent=tx('sostenibilidad');
+  $('qsBtn').onclick=function(){ var abrir=this.getAttribute('aria-expanded')!=='true'; this.setAttribute('aria-expanded',abrir); $('qsMas').classList.toggle('hidden',!abrir); this.textContent=abrir?'Mostrar menos':'Conocé más sobre nosotros'; if(!abrir){ var y=$('quienes').getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo({top:y,behavior:'smooth'}); } };
   if(c.fotoJunta){ $('fotoJunta').src=c.fotoJunta; $('fotoJunta').classList.remove('hidden'); }
   if(c.fotosQuienes&&c.fotosQuienes.length){ $('qsFotos').innerHTML=c.fotosQuienes.map(function(f){ return '<img loading="lazy" src="'+esc(f)+'" alt="Trabajo comunitario de la Junta en Barrio Luján">'; }).join(''); $('qsFotos').classList.remove('hidden'); }
 
