@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo del Salón Comunal para organizaciones</title>
+<meta property="og:title" content="Préstamo del Salón Comunal para organizaciones">
+<meta property="og:description" content="Solicitud de préstamo del salón comunal para organizaciones que trabajan con la Junta.">
+<meta name="description" content="Solicitud de préstamo del salón comunal para organizaciones que trabajan con la Junta.">
+<script>
+(function(){var API='https://script.google.com/macros/s/AKfycbyqWR3UvgPRq15YYKFTz1mZxvGGe2J7YCxMtEvabVvaKULe5RFYbLWYOHIyGaWzqocw/exec';
+function runner(){var ok=null,fail=null;var p=new Proxy({},{get:function(t,k){
+if(k==='withSuccessHandler')return function(f){ok=f;return p;};
+if(k==='withFailureHandler')return function(f){fail=f;return p;};
+if(k==='withUserObject')return function(){return p;};
+return function(){var args=[].slice.call(arguments);
+fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,args:args})})
+.then(function(r){return r.json();})
+.then(function(j){if(j.ok){if(ok)ok(j.r);}else{var e=new Error(j.error);if(fail)fail(e);else console.error(e);}})
+.catch(function(e){if(fail)fail(e);else console.error(e);});};}});return p;}
+window.google={script:{get run(){return runner();}}};})();
+</script>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F0;--card:#FFFFFF;--line:#EADFCF;--ink:#2A2119;--muted:#6B5D50;--soft:#4E4237;--gold:#8C6510;--goldtxt:#7A570C;--cream:#F3E7CC;--dark:#2F261E;--ok:#2F5D3A;--okbg:#E4F0E6;--err:#8A3A1C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0}
+a{color:var(--goldtxt)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header img{width:44px;height:44px;border-radius:50%}
+.sec{padding:0 16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stephead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stephead h2{font-size:23px;line-height:1.15}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.steps{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.steps li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600}
+.steps .num{width:28px;height:28px}
+.plantas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.planta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:16px;border:none;background:#fff;box-shadow:inset 0 0 0 1px #D9CDBB;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.planta.on{background:#FBF1DC;box-shadow:inset 0 0 0 2.5px var(--gold)}
+.planta b{font-size:17px}.planta .p{font-size:22px;font-weight:700;margin-top:6px}
+.mob{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.mob li{display:flex;gap:8px;font-size:15px}
+.mob li:before{content:'';flex:none;width:16px;height:9px;margin-top:6px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.calnav{display:flex;align-items:center;justify-content:space-between}
+.navbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.navbtn:disabled{opacity:.35;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dow{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.day{height:44px;border-radius:10px;border:none;padding:0;font:inherit;font-size:15px;font-weight:600}
+.day.free{background:#fff;box-shadow:inset 0 0 0 1.5px #CBBCA6;cursor:pointer}
+.day.busy{background:#4A3D31;color:#F4EDE3;text-decoration:line-through}
+.day.past{background:transparent;color:#B3A594}
+.day.sel{background:var(--gold);color:#fff}
+.day.part{background:#FFF4D6;box-shadow:inset 0 0 0 1.5px #D9B44A;cursor:pointer;position:relative}
+.day.part::after{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#B58A12}
+.day.blank{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.tufecha{background:var(--dark);color:#F7F1E8;border-radius:16px;padding:14px 16px}
+.placeholder{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;background:#EFE7DA;color:var(--muted);font-weight:600;text-align:center;padding:8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;margin-top:12px}
+input[type=text],input[type=tel],input[type=number],select{min-height:46px;border-radius:10px;border:1px solid #CBBCA6;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink);width:100%}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#EFE7DA;margin-top:14px}
+.bar div{height:100%}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin-top:12px}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.asoc{background:var(--bg);border-radius:12px;padding:12px}
+.note4{background:var(--cream);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;color:#3A2C08}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;border:none;font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;padding:8px 16px}
+.btn.main{background:var(--gold);color:#fff}
+.btn.main:disabled{background:#E3D9CA;color:var(--muted);cursor:default}
+.btn.wa{background:#1F7A44;color:#fff;min-height:52px;font-size:15px}
+.btn.walight{background:var(--okbg);color:#1F4A2C;min-height:52px;font-size:15px}
+.btn.line{background:#fff;border:1.5px solid #CBBCA6;color:var(--ink);min-height:48px;font-size:15px}
+.reg{background:var(--bg);border-radius:12px;padding:14px;font-size:14px;color:#3A2F25;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faltan{color:var(--err);font-size:14px;margin:8px 0 0}
+.hidden{display:none!important}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}
+.row:last-child{border-bottom:none}
+.code{font-size:22px;font-weight:700;letter-spacing:.04em;background:var(--cream);color:#3A2C08;border-radius:10px;padding:4px 12px}
+.warn{background:#FBF1DC;border-radius:12px;padding:12px 14px;font-size:14px;color:#3A2C08}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:1.5px dashed var(--gold);background:#fff;color:#6E4F0B;font-size:15px;font-weight:700;cursor:pointer;text-align:center;padding:0 12px}
+.okbox{background:var(--okbg);border-radius:12px;padding:14px;color:#1F4A2C}
+.loading{padding:60px 16px;text-align:center;color:var(--muted)}
+footer{padding:24px 16px 40px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img alt="Logo de la Asociación Junta Progresista de Barrio Luján" src="data:image/png;base64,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">
+  <div style="line-height:1.2"><div class="small muted" style="font-weight:500">Asociación</div><div style="font-size:15px;font-weight:700">Junta Progresista de Barrio Luján</div></div>
+</header>
+
+<div id="cargando" class="loading">Cargando disponibilidad…</div>
+
+<!-- ============ FORMULARIO ============ -->
+<main id="vistaForm" class="hidden">
+  <section class="sec">
+    <div class="small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--goldtxt)">Salón Comunal</div>
+    <h1 style="font-size:36px;line-height:1.08;margin-top:8px" id="heroT">Reservá el salón en 4 pasos</h1>
+    <p style="font-size:17px;color:var(--soft);margin:10px 0 14px" id="heroP">Para cumpleaños, baby showers, talleres y reuniones. Te guiamos paso a paso.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span style="padding-top:3px">Escogé la planta</span></li>
+      <li><span class="num">2</span><span style="padding-top:3px">Escogé el día</span></li>
+      <li><span class="num">3</span><span style="padding-top:3px" id="paso3txt">Llená tus datos</span></li>
+      <li><span class="num">4</span><span style="padding-top:3px" id="paso4txt">Apartá con SINPE</span></li>
+    </ol>
+    <p class="small muted" style="margin:10px 2px 0" id="heroNota">La Junta confirma tu pago y te avisa por WhatsApp.</p>
+  </section>
+
+  <section class="sec hidden" id="reqSec">
+    <div class="card">
+      <h2 style="font-size:22px">Requisitos para el préstamo</h2>
+      <ul style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li>Que el salón esté disponible ese día.</li>
+        <li>Que la organización trabaje en conjunto con la Junta.</li>
+        <li>Que la actividad tenga un beneficio comunal demostrable.</li>
+        <li>Compromiso de dejar el salón más limpio de lo que lo recibieron.</li>
+      </ul>
+      <p class="small" style="margin:12px 0 0;color:var(--soft)">Pedilo con al menos <b id="diasPreTxt">15</b> días de anticipación. Sin costo y sin depósito.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="stephead"><span class="num">1</span><h2>Escogé la planta para tu evento</h2></div>
+    <div class="plantas">
+      <button class="planta" id="btnBaja" aria-pressed="false"><b>Planta baja</b><span class="small">Hasta 40 personas</span><span class="p" id="pBaja"></span><span style="font-size:13px" id="pBajaA"></span></button>
+      <button class="planta" id="btnAlta" aria-pressed="false"><b>Planta alta</b><span class="small">Hasta 60 personas</span><span class="p" id="pAlta"></span><span style="font-size:13px" id="pAltaA"></span></button>
+    </div>
+    <div class="card" style="margin-top:10px" id="mobCard">
+      <div style="font-weight:700;margin-bottom:10px" id="mobTitulo">Escogé una planta para ver su mobiliario</div>
+      <ul class="mob" id="mobLista"></ul>
+      <p class="small" id="depP" style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--soft)">Más <b id="depTxt"></b> de depósito, que se devuelve después del evento.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="stephead"><span class="num">2</span><h2>Escogé el día</h2></div>
+    <p class="small" style="margin:0 0 10px;color:var(--soft)" id="calHint">Los días en blanco están libres. Los amarillos tienen otra actividad parte del día: se alquilan por horas. Tocá el que querés.</p>
+    <div class="card">
+      <div class="calnav">
+        <button class="navbtn" id="mesAnt" aria-label="Mes anterior">‹</button>
+        <div style="text-align:center"><div style="font-size:17px;font-weight:700" id="mesTxt"></div><div style="font-size:13px" class="muted" id="mesPlanta"></div></div>
+        <button class="navbtn" id="mesSig" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="grid7" style="margin-top:12px"><span class="dow">L</span><span class="dow">K</span><span class="dow">M</span><span class="dow">J</span><span class="dow">V</span><span class="dow">S</span><span class="dow">D</span></div>
+      <div class="grid7" style="margin-top:6px" id="dias"></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #CBBCA6"></i>Libre</span><span><i style="background:#FFF4D6;box-shadow:inset 0 0 0 1.5px #D9B44A"></i>Medio día</span><span><i style="background:#4A3D31"></i>Ocupado</span><span><i style="background:var(--gold)"></i>Tu fecha</span></div>
+    </div>
+    <div style="margin-top:12px" id="tuFecha"></div>
+  </section>
+
+  <section class="sec">
+    <div class="card">
+      <div class="stephead"><span class="num">3</span><h2 style="font-size:22px">Tu horario</h2></div>
+      <p class="small muted" style="margin:0">6 horas de actividad + 4 horas de cortesía para montar y recoger. Abrimos desde las 7:00 a. m.; la actividad termina a más tardar a las 9:00 p. m. y el salón se entrega a las 10:00 p. m.</p>
+      <div class="g2">
+        <label class="f">Llegada para montar<select id="hMontaje"></select></label>
+        <label class="f">Inicio de actividad<select id="hInicio"></select></label>
+        <label class="f">Fin de actividad<select id="hFin"></select></label>
+        <label class="f">Salida del salón<select id="hSalida"></select></label>
+      </div>
+      <div class="bar"><div id="b1" style="background:#CDB98F"></div><div id="b2"></div><div id="b3" style="background:#CDB98F"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px"><span id="t1"></span><b id="t2"></b><span id="t3"></span></div>
+      <div id="hMsg" style="font-size:14px;font-weight:600;margin-top:6px"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="card">
+      <h2 style="font-size:22px" id="datosT">Tus datos</h2>
+      <div id="orgCampos" class="hidden" style="display:contents">
+        <label class="f">Organización<select id="org"><option value="">Escogé la organización</option></select></label>
+        <label class="f hidden" id="lblOtra">Nombre de la organización<input type="text" id="otraOrg" placeholder="Nombre completo"></label>
+        <label class="f">¿Qué beneficio tiene la actividad para la comunidad?<textarea id="beneficio" rows="3" placeholder="Ej.: capacitación gratuita en primeros auxilios para vecinos del barrio" style="border-radius:10px;border:1px solid #CBBCA6;padding:10px;font:inherit;font-size:16px"></textarea></label>
+      </div>
+      <label class="f">Tipo de actividad
+        <select id="tipo"><option value="">Escogé una opción</option><option>Cumpleaños</option><option>Baby shower</option><option>Revelación de género</option><option>Quince años</option><option>Boda</option><option>Taller o capacitación</option><option>Reunión</option><option>Otro</option></select>
+      </label>
+      <label class="f">Nombre completo de la persona responsable<input type="text" id="nombre" placeholder="Nombre y apellidos" autocomplete="name"></label>
+      <label class="f">Cédula<input type="text" id="cedula" placeholder="1-2345-6789"></label>
+      <label class="f">Teléfono (WhatsApp)<input type="tel" id="telefono" placeholder="8888-8888" autocomplete="tel"></label>
+      <label class="f">Cantidad aproximada de personas<input type="number" id="personas" min="1" placeholder="Máximo 60"></label>
+      <label class="f">Número SINPE para devolverte el depósito<input type="tel" id="sinpeDev" placeholder="Puede ser distinto a tu teléfono"></label>
+      <label class="check asoc"><input type="checkbox" id="asociado"><span><b>Soy asociado de la Junta.</b> <span id="asocTxt"></span> La Junta verifica la cédula antes de confirmar.</span></label>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="note4"><span class="num">4</span><p style="margin:0;font-size:15px" id="nota4"><b>El pago va al final.</b> Cuando enviés la reserva te damos el número SINPE y un código. El alquiler (<span id="precioNota"></span>) se paga a más tardar un día antes de la actividad.</p></div>
+  </section>
+
+  <section class="sec">
+    <div class="card">
+      <h2 style="font-size:22px">Antes de enviar · Reglamento</h2>
+      <button class="btn line" id="btnReg" style="margin-top:12px;justify-content:space-between;color:#6E4F0B">Leer el reglamento completo</button>
+      <div class="reg hidden" id="reg">
+        <div><b>Pagos.</b> La fecha se aparta con el depósito de <span class="depT"></span>. El alquiler se paga completo a más tardar un día antes; sin pago total no se abre el salón.</div>
+        <div><b>Horario.</b> 6 horas de actividad + 4 de cortesía. Abrimos desde las 7:00 a. m.; actividad hasta las 9:00 p. m.; salón desocupado a las 10:00 p. m. No se presta la llave: la Junta abre y cierra.</div>
+        <div><b>Decoración el día anterior.</b> No se abre el salón días antes, salvo día adicional pagado y aprobado por la Junta.</div>
+        <div><b>Cancelaciones.</b> Con 7 días o más se devuelve el depósito o se cambia la fecha una vez. Con menos de 7 días se pierde el depósito.</div>
+        <div><b>Prohibido.</b> Actividades políticas o religiosas (excepto servicios fúnebres); decorar en paredes pintadas o cielos rasos (solo sobre la cerámica, sin cinta doble cara); confeti; comparsas; hilos o nylon cerca de los abanicos; perforar o dañar el salón; vender licor o usar drogas; fumar del portón hacia adentro.</div>
+        <div><b>Además.</b> Alcohol con moderación, bajo responsabilidad del cliente. Sonido moderado. Piñatas solo en el lugar autorizado. Los servicios externos son responsabilidad del cliente. La Junta no responde por objetos olvidados.</div>
+        <div><b>Entrega.</b> Pisos barridos y sin manchas, sillas y mesas en su lugar, basura en la bodega de la planta baja, baños y cocina limpios.</div>
+        <div><b>Rebajos del depósito.</b> Salón sucio ₡10.000 · confeti o decoración en paredes ₡10.000 · sillas sin acomodar ₡5.000 · salir después de las 10 p. m. ₡5.000 · basura fuera de la bodega ₡3.000 · daños al costo de reparación (si superan el depósito, el cliente paga la diferencia).</div>
+        <div><b>Devolución.</b> El depósito se devuelve por SINPE en 24 horas hábiles.</div>
+      </div>
+      <label class="check" id="lblAcepto" style="opacity:.55"><input type="checkbox" id="acepto" disabled><span id="aceptoTxt">Leí y acepto el reglamento, incluyendo los rebajos del depósito y la política de cancelación.</span></label>
+      <div class="small muted" id="leerAviso" style="margin-top:6px">Abrí el reglamento para poder aceptarlo.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <button class="btn main" id="enviar" disabled>Enviar reserva</button>
+    <p class="faltan" id="faltan"></p>
+    <p class="small muted" style="text-align:center;margin:10px 0 0" id="notaEnviar"></p>
+  </section>
+</main>
+
+<!-- ============ SOLICITUD DE PRÉSTAMO ENVIADA ============ -->
+<main id="vistaSol" class="hidden">
+  <section class="sec" style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:28px">
+    <h1 style="font-size:28px;line-height:1.15">¡Solicitud enviada!</h1>
+    <p style="margin:0;color:var(--soft)" id="solFecha"></p>
+    <p style="margin:0;font-size:14px;font-weight:700;color:var(--goldtxt)">Pendiente de aprobación de la Junta</p>
+  </section>
+  <section class="sec">
+    <div class="card">
+      <div class="row" style="align-items:center"><span class="small muted">Tu código</span><span class="code" id="solCodigo"></span></div>
+      <p style="margin:10px 0 0">La Junta revisa las solicitudes en su próxima sesión y te avisa por WhatsApp. Mientras tanto, la fecha queda reservada para tu organización.</p>
+      <button class="btn wa" id="btnSolResumen" style="margin-top:12px">Enviarme el resumen por WhatsApp</button>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card" style="border:2px solid var(--gold)">
+      <div class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--goldtxt)">Opcional</div>
+      <h2 style="font-size:22px;line-height:1.2;margin-top:2px">¿Quieren apoyar el salón?</h2>
+      <p class="small" style="color:var(--soft);margin:6px 0 0">El préstamo es gratis. Si la organización quiere ayudar con el mantenimiento, puede hacer una donación voluntaria:</p>
+      <div style="margin-top:10px">
+        <div class="row"><span class="small muted">SINPE Móvil</span><span style="font-size:22px;font-weight:700" id="donSinpe"></span></div>
+        <div class="row"><span class="small muted">A nombre de</span><span class="small" style="font-weight:600;text-align:right" id="donNom"></span></div>
+        <div class="row"><span class="small muted">En especie</span><span class="small" style="font-weight:600;text-align:right">Papel higiénico, desinfectante, cloro u otros insumos de limpieza</span></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Las donaciones en especie se entregan el día de la actividad al encargado de la Junta.</p>
+    </div>
+    <a class="btn line" href="/" style="margin-top:12px;color:#6E4F0B;border-color:#8C6510">Conocé lo que hace la Junta</a>
+  </section>
+</main>
+
+<!-- ============ DESPUÉS DE ENVIAR ============ -->
+<main id="vistaPago" class="hidden">
+  <section class="sec" style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:28px">
+    <h1 style="font-size:28px;line-height:1.15" id="pagoTitulo"></h1>
+    <p style="margin:0;color:var(--soft)" id="pagoFecha"></p>
+    <p style="margin:0;font-size:14px;font-weight:700;color:var(--err)">Tu reserva todavía no está confirmada.</p>
+  </section>
+  <section class="sec">
+    <div class="card" style="border:2px solid var(--gold)">
+      <div class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--goldtxt)">Último paso</div>
+      <h2 style="font-size:24px;line-height:1.2;margin-top:2px">Hacé el SINPE para apartar tu fecha</h2>
+      <div style="margin-top:10px">
+        <div class="row"><span class="small muted">Monto</span><span style="font-size:24px;font-weight:700" class="depT"></span></div>
+        <div class="row"><span class="small muted">Número</span><span style="font-size:24px;font-weight:700" id="sinpeNum"></span></div>
+        <div class="row"><span class="small muted">A nombre de</span><span class="small" style="font-weight:600;text-align:right" id="sinpeNom"></span></div>
+        <div class="row" style="align-items:center"><span class="small muted">Escribí en el detalle</span><span class="code" id="codigo"></span></div>
+      </div>
+      <p class="small" style="color:var(--soft)">El código nos ayuda a encontrar tu pago en el banco.</p>
+      <div class="warn" id="reloj"></div>
+
+      <div id="bloqueComprobante" style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:700">¿Ya pagaste? Mandanos el comprobante</div>
+        <p class="small" style="margin:0;color:var(--soft)">Es el respaldo para vos y para la Junta.</p>
+        <label class="upload" for="archivo" id="lblArchivo">Adjuntar captura del comprobante</label>
+        <input type="file" id="archivo" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0">
+        <button class="btn walight" id="btnWaComp">Enviarlo por WhatsApp</button>
+        <button class="btn main" id="btnPague" disabled>Ya hice el SINPE</button>
+        <span class="small muted" style="text-align:center" id="avisoPague">Adjuntá el comprobante o mandalo por WhatsApp para continuar.</span>
+      </div>
+      <div class="okbox hidden" id="graciasBox"><b>¡Gracias!</b> Tu fecha queda apartada mientras la Junta revisa el pago. Te confirmamos la reserva por WhatsApp.</div>
+      <a class="btn line hidden" id="btnConocer" href="/" style="margin-top:12px;color:#6E4F0B;border-color:#8C6510">Mientras tanto, conocé lo que hace la Junta</a>
+    </div>
+  </section>
+
+  <section class="sec hidden" id="resumenSec">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:22px">Resumen de tu reserva</h2><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FBF1DC;color:#6E4F0B">Pendiente</span></div>
+      <div id="resumen" class="small" style="margin-top:6px"></div>
+      <p style="font-size:13px" class="muted">Este resumen es tu respaldo. La reserva queda confirmada cuando la Junta te escriba por WhatsApp.</p>
+      <button class="btn wa" id="btnResumen">Enviarme el resumen por WhatsApp</button>
+      <p style="font-size:13px;text-align:center" class="muted">Escogé tu propio chat ("Tú") o el de quien quieras.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-weight:700;color:var(--ink)">¿Dudas? Escribinos por WhatsApp</div>
+  <a href="#" id="waFooter" target="_blank" style="font-size:16px;font-weight:700;display:inline-block;padding:6px 0"></a>
+  <div>Salón Comunal de Barrio Luján · <a href="/">Asociación Junta Progresista</a></div>
+  <div style="font-size:12px;margin-top:6px">Desarrollado por <a href="https://wa.me/50660233647?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20la%20Junta%20Progresista%20de%20Barrio%20Luj%C3%A1n%20y%20me%20interesa%20saber%20c%C3%B3mo%20Bulab%20puede%20crear%20una%20aplicaci%C3%B3n%20para%20mi%20negocio%20u%20organizaci%C3%B3n." target="_blank" rel="noopener" style="font-weight:700">Bulab</a></div>
+</footer>
+</div>
+
+<script>
+var MODO = 'prestamo' === 'prestamo' ? 'prestamo' : 'alquiler';
+var MINPRE = '';
+var D = null;
+var S = { planta: null, fecha: null, mes: 0, leyo: false, hM: 720, hI: 840, hF: 1200, hS: 1320, vent: null };
+var R = null; // reserva creada
+var MOB = {
+  baja: ['40 sillas', '8 mesas', 'Cocina eléctrica', 'Cámara de frío pequeña', 'Congelador', 'Dos baños', 'Pizarra acrílica'],
+  alta: ['60 sillas', '10 mesas', 'Cocina eléctrica', 'Microondas', 'Refrigerador', 'Congelador', 'Baños propios', 'Pizarra acrílica']
+};
+var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function $(id){ return document.getElementById(id); }
+function col(n){ return '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function hora(m){ var h=Math.floor(m/60), mm=m%60; var s=h<12?'a. m.':(h===12&&mm===0?'m. d.':'p. m.'); return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm+' '+s; }
+function dur(m){ if(m<=0) return '0 h'; var h=Math.floor(m/60), r=m%60; return r? h+' h '+r+' min' : h+' h'; }
+function pad(n){ return (n<10?'0':'')+n; }
+function fechaTxt(f){ var p=f.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12)); return DIAS[d.getUTCDay()]+' '+(+p[2])+' de '+MESES[+p[1]-1]; }
+function plantaTxt(p){ return p==='alta'?'Planta alta':'Planta baja'; }
+function precio(){ if(!S.planta) return 0; var a=$('asociado').checked; if(S.vent && S.vent[2]) return a?D.precios.parcialAsoc:D.precios.parcial; return S.planta==='alta'?(a?D.precios.altaAsoc:D.precios.alta):(a?D.precios.bajaAsoc:D.precios.baja); }
+function abrir(url){ window.open(url, '_blank'); }
+
+google.script.run.withSuccessHandler(iniciar).withFailureHandler(function(e){ $('cargando').textContent='No pudimos cargar la página. Intentá de nuevo en un momento.'; }).obtenerDatosPublicos();
+
+function iniciar(d){
+  D = d;
+  $('cargando').classList.add('hidden'); $('vistaForm').classList.remove('hidden');
+  $('pBaja').textContent=col(d.precios.baja); $('pBajaA').textContent='Asociados '+col(d.precios.bajaAsoc);
+  $('pAlta').textContent=col(d.precios.alta); $('pAltaA').textContent='Asociados '+col(d.precios.altaAsoc);
+  $('depTxt').textContent=col(d.deposito); document.querySelectorAll('.depT').forEach(function(e){ e.textContent=col(d.deposito); });
+  $('paso4txt').textContent='Apartá con SINPE de '+col(d.deposito);
+  $('notaEnviar').textContent='Después de enviar, tenés '+d.minutosApartado+' minutos para hacer el SINPE de '+col(d.deposito)+'. La reserva queda confirmada cuando la Junta recibe el pago.';
+  $('waFooter').textContent=d.whatsapp.replace(/(\d{4})(\d{4})/,'$1-$2'); $('waFooter').href='https://wa.me/506'+d.whatsapp;
+  var opts=''; for(var t=420;t<=1320;t+=30) opts+='<option value="'+t+'">'+hora(t)+'</option>';
+  ['hMontaje','hInicio','hFin','hSalida'].forEach(function(id){ $(id).innerHTML=opts; });
+  $('hMontaje').value=S.hM; $('hInicio').value=S.hI; $('hFin').value=S.hF; $('hSalida').value=S.hS;
+  $('btnBaja').onclick=function(){ elegirPlanta('baja'); };
+  $('btnAlta').onclick=function(){ elegirPlanta('alta'); };
+  $('mesAnt').onclick=function(){ if(S.mes>0){ S.mes--; pintarCal(); } };
+  $('mesSig').onclick=function(){ if(S.mes<D.mesesAdelante){ S.mes++; pintarCal(); } };
+  $('btnReg').onclick=function(){ var r=$('reg'); r.classList.toggle('hidden'); S.leyo=true; $('acepto').disabled=false; $('lblAcepto').style.opacity=1; $('leerAviso').classList.add('hidden'); this.textContent=r.classList.contains('hidden')?'Leer el reglamento completo':'Ocultar el reglamento'; validar(); };
+  document.querySelectorAll('#vistaForm input, #vistaForm select').forEach(function(e){ e.addEventListener('input', validar); e.addEventListener('change', validar); });
+  $('enviar').onclick=enviar;
+  if(MODO==='prestamo') modoPrestamo();
+  pintarCal(); validar();
+}
+
+function sumarDias(f,n){ var p=f.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n,12)); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+function modoPrestamo(){
+  var dias=D.diasPrestamo||15; MINPRE=sumarDias(D.hoy,dias);
+  document.title='Préstamo del Salón Comunal para organizaciones';
+  $('heroT').textContent='Préstamo del salón para organizaciones';
+  $('heroP').textContent='Para organizaciones que trabajan con la Junta en actividades de beneficio para la comunidad. Sin costo y sin depósito.';
+  $('paso3txt').textContent='Contanos de la organización y la actividad';
+  $('paso4txt').textContent='La Junta lo aprueba en sesión';
+  $('heroNota').textContent='Te avisamos por WhatsApp cuando la Junta lo apruebe.';
+  $('reqSec').classList.remove('hidden'); $('diasPreTxt').textContent=dias;
+  ['pBaja','pBajaA','pAlta','pAltaA'].forEach(function(i){ $(i).classList.add('hidden'); });
+  $('depP').classList.add('hidden');
+  $('calHint').textContent='Los días en blanco están libres. Los amarillos tienen otra actividad parte del día. Las fechas empiezan '+dias+' días después de hoy.';
+  $('datosT').textContent='Organización y actividad';
+  $('orgCampos').classList.remove('hidden');
+  $('org').innerHTML='<option value="">Escogé la organización</option>'+(D.organizaciones||[]).map(function(o){ var s=String(o).replace(/[<>"]/g,''); return '<option value="'+s+'">'+s+'</option>'; }).join('')+'<option value="__otra">Otra organización</option>';
+  $('org').addEventListener('change',function(){ $('lblOtra').classList.toggle('hidden',this.value!=='__otra'); });
+  $('tipo').innerHTML='<option value="">Escogé una opción</option><option>Reunión</option><option>Taller o capacitación</option><option>Charla</option><option>Actividad recreativa</option><option>Actividad cultural</option><option>Actividad para recaudar fondos</option><option>Otro</option>';
+  $('nombre').parentNode.firstChild.textContent='Nombre de la persona responsable';
+  ['cedula','sinpeDev','asociado'].forEach(function(i){ $(i).closest('label').classList.add('hidden'); });
+  $('nota4').innerHTML='<b>Sin costo y sin depósito.</b> Si la organización quiere apoyar el mantenimiento del salón, al final te mostramos cómo hacer una donación voluntaria.';
+  document.querySelectorAll('#reg > div').forEach(function(x){ var b=x.querySelector('b'); if(b&&/^(Pagos|Cancelaciones|Rebajos|Devolución)/.test(b.textContent)) x.classList.add('hidden'); });
+  var nuevo=document.createElement('div'); nuevo.innerHTML='<b>Préstamo.</b> Sin costo y sin depósito. La organización se compromete a dejar el salón más limpio de lo que lo recibió. Si hay que cancelar, avisá a la Junta lo antes posible para liberar la fecha.'; $('reg').prepend(nuevo);
+  $('aceptoTxt').textContent='Leí y acepto el reglamento, y me comprometo, en nombre de la organización, a dejar el salón más limpio de lo que lo recibimos.';
+  $('enviar').textContent='Enviar solicitud';
+  $('notaEnviar').textContent='La Junta revisa las solicitudes en sus sesiones y te avisa por WhatsApp. Mientras tanto, la fecha queda reservada para tu organización.';
+  var h=D.hoy.split('-'), m=MINPRE.split('-'); S.mes=Math.max(0,(+m[0]-+h[0])*12+(+m[1]-+h[1]));
+}
+function nombreOrg(){ var v=$('org').value; return v==='__otra'?$('otraOrg').value.trim():v; }
+
+function elegirFecha(k){
+  var par=((D.parciales||{})[S.planta]||{})[k]||null, antes=S.vent;
+  S.fecha=k; S.vent=par;
+  if(par){
+    var m=par[0], sa=Math.min(par[1], m+600), i=Math.min(m+60, sa-60), f=Math.min(i+360, sa-60, 1260);
+    if(f<=i){ i=m; f=Math.min(m+360, sa, 1260); }
+    S.hM=m; S.hI=i; S.hF=f; S.hS=sa;
+  } else if(antes){ S.hM=720; S.hI=840; S.hF=1200; S.hS=1320; }
+  $('hMontaje').value=S.hM; $('hInicio').value=S.hI; $('hFin').value=S.hF; $('hSalida').value=S.hS;
+  pintarCal(); validar();
+}
+
+function elegirPlanta(p){
+  S.planta=p; S.fecha=null; S.vent=null;
+  $('btnBaja').classList.toggle('on',p==='baja'); $('btnAlta').classList.toggle('on',p==='alta');
+  $('btnBaja').setAttribute('aria-pressed',p==='baja'); $('btnAlta').setAttribute('aria-pressed',p==='alta');
+  $('mobTitulo').textContent='Mobiliario de la '+plantaTxt(p).toLowerCase();
+  $('mobLista').innerHTML=MOB[p].map(function(x){ return '<li>'+x+'</li>'; }).join('');
+  $('personas').placeholder='Máximo '+(p==='alta'?60:40);
+  pintarCal(); validar();
+}
+
+function pintarCal(){
+  var h=D.hoy.split('-'); var y=+h[0], m=+h[1]-1+S.mes; y+=Math.floor(m/12); m=m%12;
+  $('mesTxt').textContent=MESES[m].charAt(0).toUpperCase()+MESES[m].slice(1)+' '+y;
+  $('mesPlanta').textContent=S.planta?plantaTxt(S.planta):'Escogé una planta primero';
+  $('mesAnt').disabled=S.mes<=0; $('mesSig').disabled=S.mes>=D.mesesAdelante;
+  var first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7, n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  var html='';
+  for(var b=0;b<first;b++) html+='<button class="day blank" disabled tabindex="-1"></button>';
+  var occ=S.planta?D.ocupados[S.planta]:[], par=S.planta?((D.parciales||{})[S.planta]||{}):{};
+  for(var d=1; d<=n; d++){
+    var key=y+'-'+pad(m+1)+'-'+pad(d), nom=fechaTxt(key);
+    var cls, dis=true, aria;
+    if(key<=D.hoy||(MINPRE&&key<MINPRE)){ cls='past'; aria=nom+', no disponible'; }
+    else if(!S.planta){ cls='past'; aria=nom; }
+    else if(occ.indexOf(key)>=0){ cls='busy'; aria=nom+', ocupado'; }
+    else if(S.fecha===key){ cls='sel'; dis=false; aria=nom+', elegido'; }
+    else if(par[key]){ cls='part'; dis=false; aria=nom+', libre de '+hora(par[key][0])+' a '+hora(par[key][1]); }
+    else { cls='free'; dis=false; aria=nom+', libre'; }
+    html+='<button class="day '+cls+'" data-k="'+key+'" '+(dis?'disabled':'')+' aria-label="'+aria+'">'+d+'</button>';
+  }
+  $('dias').innerHTML=html;
+  $('dias').querySelectorAll('.day.free,.day.part,.day.sel').forEach(function(btn){ btn.onclick=function(){ elegirFecha(this.getAttribute('data-k')); }; });
+  pintarTuFecha();
+}
+
+function pintarTuFecha(){
+  $('tuFecha').innerHTML = S.fecha
+    ? '<div class="tufecha"><div style="font-size:13px;color:#D9CCBA">Tu fecha</div><div style="font-size:17px;font-weight:700">'+plantaTxt(S.planta)+' · '+fechaTxt(S.fecha)+'</div>'+(S.vent?'<div style="font-size:14px;margin-top:6px;color:#F4E3B5">Ese día hay '+(S.vent[2]?'clases':'otra actividad')+' en el salón. Disponible de <b>'+hora(S.vent[0])+'</b> a <b>'+hora(S.vent[1])+'</b>'+(MODO==='prestamo'?'':' · '+(S.vent[2]?'Alquiler de medio día':'Alquiler')+': <b>'+col(precio())+'</b>')+'</div>':'')+'</div>'
+    : '<div class="placeholder">'+(S.planta?'Escogé un día libre en el calendario':'Primero escogé la planta')+'</div>';
+}
+
+function validar(){
+  S.hM=+$('hMontaje').value; S.hI=+$('hInicio').value; S.hF=+$('hFin').value; S.hS=+$('hSalida').value;
+  var hm=S.hM, hi=S.hI, hf=S.hF, hs=S.hS, e='';
+  if(hi<hm) e='La actividad no puede empezar antes de llegar a montar.';
+  else if(hf<=hi) e='El fin de la actividad tiene que ser después del inicio.';
+  else if(hf-hi>360) e='La actividad dura más de 6 horas.';
+  else if(hf>1260) e='La actividad tiene que terminar a más tardar a las 9:00 p. m.';
+  else if(hs<hf) e='La salida no puede ser antes del fin de la actividad.';
+  else if(hs-hm>600) e='En total pasa de 10 horas. Llegá más tarde o salí más temprano.';
+  else if(S.vent && hm<S.vent[0]) e='Ese día podés llegar a partir de las '+hora(S.vent[0]);
+  else if(S.vent && hs>S.vent[1]) e='Ese día hay otra actividad: el salón se entrega a más tardar a las '+hora(S.vent[1]);
+  var tot=Math.max(hs-hm,1), pc=function(x){ return Math.max(0,Math.min(100,x/tot*100))+'%'; };
+  $('b1').style.width=pc(hi-hm); $('b2').style.width=pc(hf-hi); $('b3').style.width=pc(hs-hf);
+  $('b2').style.background=e?'#B4532F':'#8C6510';
+  $('t1').textContent='Montaje '+dur(hi-hm); $('t2').textContent='Actividad '+dur(hf-hi); $('t3').textContent='Recogida '+dur(hs-hf);
+  $('hMsg').textContent=e||(dur(hs-hm)+' de 10 horas · horario válido'); $('hMsg').style.color=e?'#8A3A1C':'#2F5D3A';
+  var p=precio();
+  if($('precioNota')) $('precioNota').textContent=S.planta?col(p):'según la planta';
+  $('asocTxt').textContent=!S.planta?'Precio especial.':((S.vent&&S.vent[2])?('Pagás '+col(D.precios.parcialAsoc)+' en vez de '+col(D.precios.parcial)+'.'):('Pagás '+col(S.planta==='alta'?D.precios.altaAsoc:D.precios.bajaAsoc)+' en vez de '+col(S.planta==='alta'?D.precios.alta:D.precios.baja)+'.'));
+  if(S.fecha) pintarTuFecha();
+  var f=[], per=parseInt($('personas').value,10), cap=S.planta==='alta'?60:40;
+  if(!S.planta) f.push('escoger la planta');
+  if(!S.fecha) f.push('escoger la fecha');
+  if(e) f.push('corregir el horario');
+  if(!$('tipo').value) f.push('el tipo de actividad');
+  if(!$('nombre').value.trim()) f.push('tu nombre');
+  if(MODO==='prestamo'){ if(!nombreOrg()) f.push('la organización'); if($('beneficio').value.trim().length<10) f.push('el beneficio para la comunidad'); }
+  if(MODO!=='prestamo'&&!$('cedula').value.trim()) f.push('tu cédula');
+  if(!$('telefono').value.trim()) f.push('tu teléfono');
+  if(!(per>0)) f.push('la cantidad de personas'); else if(S.planta && per>cap) f.push('máximo '+cap+' personas en esta planta');
+  if(MODO!=='prestamo'&&!$('sinpeDev').value.trim()) f.push('el número para devolver el depósito');
+  if(!$('acepto').checked) f.push(MODO==='prestamo'?'aceptar el reglamento y el compromiso':'aceptar el reglamento');
+  $('enviar').disabled=f.length>0;
+  $('faltan').textContent=f.length?'Te falta: '+f.join(', ')+'.':'';
+}
+
+function enviarPrestamo(){
+  var b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
+  var datos={ planta:S.planta, fecha:S.fecha, hMontaje:S.hM, hInicio:S.hI, hFin:S.hF, hSalida:S.hS,
+    tipo:$('tipo').value, nombre:$('nombre').value, telefono:$('telefono').value, personas:$('personas').value,
+    organizacion:nombreOrg(), beneficio:$('beneficio').value, acepto:$('acepto').checked };
+  google.script.run.withSuccessHandler(function(r){
+    if(!r.ok){ b.textContent='Enviar solicitud'; $('faltan').textContent=r.error; validar(); if(/apartada por otra/.test(r.error)){ google.script.run.withSuccessHandler(function(d){ D.ocupados=d.ocupados; D.parciales=d.parciales; S.fecha=null; S.vent=null; pintarCal(); validar(); }).obtenerDatosPublicos(); } return; }
+    $('vistaForm').classList.add('hidden'); $('vistaSol').classList.remove('hidden'); window.scrollTo(0,0);
+    $('solFecha').textContent=datos.organizacion+' · '+plantaTxt(datos.planta)+' · '+fechaTxt(datos.fecha);
+    $('solCodigo').textContent=r.codigo; $('donSinpe').textContent=D.sinpe; $('donNom').textContent=D.sinpeNombre;
+    var txt='*Solicitud de préstamo · Salón Comunal Barrio Luján*\nCódigo: '+r.codigo+'\nEstado: PENDIENTE de aprobación de la Junta\n\nOrganización: '+datos.organizacion+'\n'+plantaTxt(datos.planta)+' · '+fechaTxt(datos.fecha)+'\nLlegada para montar: '+hora(datos.hMontaje)+'\nActividad: '+hora(datos.hInicio)+' a '+hora(datos.hFin)+'\nSalida del salón: '+hora(datos.hSalida)+'\nTipo de actividad: '+datos.tipo+'\n\nSin costo y sin depósito. Compromiso: dejar el salón más limpio de lo que lo recibimos.\nDonación voluntaria: SINPE '+D.sinpe+' o insumos de limpieza.';
+    $('btnSolResumen').onclick=function(){ abrir('https://wa.me/?text='+encodeURIComponent(txt)); };
+  }).withFailureHandler(function(){ b.textContent='Enviar solicitud'; $('faltan').textContent='Hubo un problema de conexión. Intentá de nuevo.'; validar(); }).solicitarPrestamo(datos);
+}
+
+function enviar(){
+  if(MODO==='prestamo') return enviarPrestamo();
+  var b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
+  var datos={ planta:S.planta, fecha:S.fecha, hMontaje:S.hM, hInicio:S.hI, hFin:S.hF, hSalida:S.hS,
+    tipo:$('tipo').value, nombre:$('nombre').value, cedula:$('cedula').value, telefono:$('telefono').value,
+    personas:$('personas').value, sinpeDevolucion:$('sinpeDev').value, asociado:$('asociado').checked, acepto:$('acepto').checked };
+  google.script.run.withSuccessHandler(function(r){
+    if(!r.ok){ b.textContent='Enviar reserva'; $('faltan').textContent=r.error; validar(); if(/apartada por otra/.test(r.error)){ google.script.run.withSuccessHandler(function(d){ D.ocupados=d.ocupados; D.parciales=d.parciales; S.fecha=null; S.vent=null; pintarCal(); validar(); }).obtenerDatosPublicos(); } return; }
+    R=r; R.datos=datos; mostrarPago();
+  }).withFailureHandler(function(){ b.textContent='Enviar reserva'; $('faltan').textContent='Hubo un problema de conexión. Intentá de nuevo.'; validar(); }).crearReserva(datos);
+}
+
+function mostrarPago(){
+  $('vistaForm').classList.add('hidden'); $('vistaPago').classList.remove('hidden'); window.scrollTo(0,0);
+  $('pagoTitulo').textContent='Te apartamos la fecha por '+D.minutosApartado+' minutos';
+  $('pagoFecha').textContent=plantaTxt(R.datos.planta)+' · '+fechaTxt(R.datos.fecha);
+  $('sinpeNum').textContent=D.sinpe; $('sinpeNom').textContent=D.sinpeNombre; $('codigo').textContent=R.codigo;
+  var limite=new Date(R.creado).getTime()+D.minutosApartado*60000;
+  function tic(){ var s=Math.max(0,Math.round((limite-Date.now())/1000)); if(R.pagado) return;
+    $('reloj').innerHTML=s>0?'Te quedan <b>'+Math.floor(s/60)+':'+pad(s%60)+'</b> minutos. Si no hacés el SINPE, la fecha se libera para otra persona.':'<b>Se venció el tiempo.</b> Si ya pagaste, escribinos por WhatsApp con tu código.';
+    if(s>0) setTimeout(tic,1000); }
+  tic();
+  R.tieneComp=false;
+  $('archivo').onchange=subir;
+  $('btnWaComp').onclick=function(){
+    abrir('https://wa.me/506'+D.whatsapp+'?text='+encodeURIComponent('Hola, envío el comprobante de la reserva '+R.codigo+'.'));
+    google.script.run.marcarComprobanteWhatsApp(R.id,R.token); R.tieneComp=true; habilitarPague();
+  };
+  $('btnPague').onclick=function(){
+    var b=this; b.disabled=true; b.textContent='Enviando…';
+    google.script.run.withSuccessHandler(function(r){
+      if(!r.ok){ b.textContent='Ya hice el SINPE'; b.disabled=false; $('avisoPague').textContent=r.error; return; }
+      R.pagado=true; $('bloqueComprobante').classList.add('hidden'); $('graciasBox').classList.remove('hidden');
+      $('reloj').classList.add('hidden'); $('btnConocer').classList.remove('hidden'); mostrarResumen();
+    }).withFailureHandler(function(){ b.textContent='Ya hice el SINPE'; b.disabled=false; $('avisoPague').textContent='Problema de conexión. Intentá de nuevo.'; }).reportarPago(R.id,R.token);
+  };
+}
+
+function habilitarPague(){ $('btnPague').disabled=!R.tieneComp; $('avisoPague').classList.toggle('hidden',R.tieneComp); }
+
+function subir(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var lbl=$('lblArchivo'); lbl.textContent='Subiendo…';
+  var mandar=function(b64,tipo,nombre){
+    google.script.run.withSuccessHandler(function(r){
+      if(r.ok){ lbl.textContent='Adjuntado: '+f.name; R.tieneComp=true; R.archivo=f.name; habilitarPague(); }
+      else lbl.textContent='No se pudo subir. Probá de nuevo.';
+    }).withFailureHandler(function(){ lbl.textContent='No se pudo subir. Probá de nuevo o mandalo por WhatsApp.'; }).subirComprobante(R.id,R.token,nombre,tipo,b64);
+  };
+  if(f.type.indexOf('image/')===0){
+    var img=new Image(), url=URL.createObjectURL(f);
+    img.onload=function(){ var max=1600, w=img.width, h=img.height; if(w>max||h>max){ var k=max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+      var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+      mandar(c.toDataURL('image/jpeg',0.82).split(',')[1],'image/jpeg',f.name.replace(/\.\w+$/,'')+'.jpg'); URL.revokeObjectURL(url); };
+    img.onerror=function(){ lbl.textContent='No pudimos leer esa imagen. Probá con otra.'; };
+    img.src=url;
+  } else {
+    if(f.size>8*1024*1024){ lbl.textContent='El archivo es muy grande. Mandá una captura.'; return; }
+    var rd=new FileReader(); rd.onload=function(){ mandar(String(rd.result).split(',')[1], f.type||'application/pdf', f.name); }; rd.readAsDataURL(f);
+  }
+}
+
+function mostrarResumen(){
+  var d=R.datos;
+  var filas=[['Código',R.codigo],['Planta',plantaTxt(d.planta)],['Fecha',fechaTxt(d.fecha)],['Llegada para montar',hora(d.hMontaje)],['Actividad',hora(d.hInicio)+' a '+hora(d.hFin)],['Salida del salón',hora(d.hSalida)],['Tipo de actividad',d.tipo],['Responsable',d.nombre],['Cédula',d.cedula],['Depósito',col(D.deposito)+' · SINPE al '+D.sinpe],['Comprobante',R.archivo||'Enviado por WhatsApp'],['Alquiler',col(R.precio)+' · a más tardar un día antes']];
+  $('resumen').innerHTML=filas.map(function(f){ return '<div class="row"><span class="muted" style="flex:none">'+f[0]+'</span><span style="font-weight:600;text-align:right">'+String(f[1]).replace(/[<>]/g,'')+'</span></div>'; }).join('');
+  $('resumenSec').classList.remove('hidden');
+  var txt='*Reserva Salón Comunal Barrio Luján*\nCódigo: '+R.codigo+'\nEstado: PENDIENTE de confirmación de la Junta\n\n'+plantaTxt(d.planta)+' · '+fechaTxt(d.fecha)+'\nLlegada para montar: '+hora(d.hMontaje)+'\nActividad: '+hora(d.hInicio)+' a '+hora(d.hFin)+'\nSalida del salón: '+hora(d.hSalida)+'\nTipo de actividad: '+d.tipo+'\n\nDepósito: '+col(D.deposito)+' por SINPE al '+D.sinpe+'\nAlquiler: '+col(R.precio)+', a más tardar un día antes\n\nJunta Progresista de Barrio Luján · WhatsApp '+$('waFooter').textContent;
+  $('btnResumen').onclick=function(){ abrir('https://wa.me/?text='+encodeURIComponent(txt)); };
+}
+</script>
+</body>
+</html>

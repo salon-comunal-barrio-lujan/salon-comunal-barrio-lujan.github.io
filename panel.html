@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de la Junta · Salón Comunal</title>
+<meta property="og:title" content="Panel de la Junta · Salón Comunal">
+<meta property="og:description" content="Panel de la Junta.">
+<meta name="description" content="Panel de la Junta.">
+<script>
+(function(){var API='https://script.google.com/macros/s/AKfycbyqWR3UvgPRq15YYKFTz1mZxvGGe2J7YCxMtEvabVvaKULe5RFYbLWYOHIyGaWzqocw/exec';
+function runner(){var ok=null,fail=null;var p=new Proxy({},{get:function(t,k){
+if(k==='withSuccessHandler')return function(f){ok=f;return p;};
+if(k==='withFailureHandler')return function(f){fail=f;return p;};
+if(k==='withUserObject')return function(){return p;};
+return function(){var args=[].slice.call(arguments);
+fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,args:args})})
+.then(function(r){return r.json();})
+.then(function(j){if(j.ok){if(ok)ok(j.r);}else{var e=new Error(j.error);if(fail)fail(e);else console.error(e);}})
+.catch(function(e){if(fail)fail(e);else console.error(e);});};}});return p;}
+window.google={script:{get run(){return runner();}}};})();
+</script>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E9;--line:#E6DACA;--ink:#2A2119;--muted:#6B5D50;--gold:#8C6510;--dark:#2F261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto}
+header{background:var(--dark);color:#F7F1E8;padding:16px 16px 0}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:40px;height:40px;border-radius:50%}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:3px;margin-top:14px}
+.tab{min-height:48px;border:none;background:transparent;font:inherit;font-size:11.5px;line-height:1.15;padding:0;font-weight:700;color:#BFB2A0;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.tab.on{color:#fff;box-shadow:inset 0 -3px 0 #E0B95A}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chip{flex:none;align-self:flex-start;white-space:nowrap;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.c-rev{background:#FBF1DC;color:#6E4F0B}.c-ok{background:#E4F0E6;color:#1F4A2C}.c-no{background:#F6E3DC;color:#8A3A1C}.c-ap{background:#EFE7DA;color:#4E4237}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:14px}
+.lab{color:var(--muted);font-size:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:none;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;width:100%;text-align:center;padding:6px 12px}
+.ok{background:#2F6B42;color:#fff}.no{background:#fff;border:1.5px solid #B4532F;color:#8A3A1C}.wa{background:#1F7A44;color:#fff}.dark{background:var(--dark);color:#fff}.line{background:#fff;border:1.5px solid #CBBCA6;color:var(--ink)}
+.btn:disabled{opacity:.5}
+select,input[type=text],input[type=password],input[type=date]{min-height:46px;border-radius:10px;border:1px solid #CBBCA6;padding:0 10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);width:100%}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.note{background:#FBF1DC;border-radius:10px;padding:10px 12px;font-size:14px;color:#4E3A0A}
+.muted{color:var(--muted)}.small{font-size:14px}
+.hidden{display:none!important}
+.date{flex:none;width:54px;text-align:center;background:var(--bg);border-radius:12px;padding:6px 0}
+.date .m{font-size:12px;font-weight:700;color:#7A570C;text-transform:uppercase}.date .d{font-size:22px;font-weight:700;line-height:1.1}
+.pill{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:none;font-weight:700;cursor:pointer;min-height:28px}
+.rb{display:flex;align-items:center;gap:10px;font-size:14px;min-height:36px}
+.rb input{width:20px;height:20px;accent-color:var(--gold)}
+.pt{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:44px;border-radius:10px;border:1.5px solid #CBBCA6;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.seg button.sb{background:#2F6B42;border-color:#2F6B42;color:#fff}.seg button.sm{background:#B4532F;border-color:#B4532F;color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.thumbs div{position:relative;aspect-ratio:1/1;border-radius:10px;background-size:cover;background-position:center}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff;font-size:16px;cursor:pointer}
+textarea{border-radius:10px;border:1px solid #CBBCA6;padding:10px;font:inherit;font-size:16px;min-height:80px;width:100%}
+.login{max-width:360px;margin:60px auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="vLogin" class="login">
+  <img src="data:image/png;base64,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" alt="Logo de la Asociación" style="width:72px;height:72px;border-radius:50%;align-self:center">
+  <h1 style="text-align:center;font-size:22px;margin:0">Panel de la Junta</h1>
+  <label class="f">PIN<input type="password" id="pin" inputmode="numeric" autocomplete="current-password"></label>
+  <button class="btn dark" id="entrar">Entrar</button>
+  <div id="loginErr" class="small" style="color:#8A3A1C;text-align:center"></div>
+</div>
+
+<div id="vPanel" class="hidden">
+  <header>
+    <div class="top">
+      <img src="data:image/png;base64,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" alt="">
+      <div style="line-height:1.2;flex:1"><div style="font-size:17px;font-weight:700">Panel de la Junta</div><div style="font-size:13px;color:#D9CCBA" id="quien"></div></div>
+      <button class="pill" id="verResumen" style="background:#E0B95A;color:#2A2119">Resumen</button>
+      <button class="pill" id="recargar" style="background:#4A3D31;color:#fff">Actualizar</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="pend" role="tab">Pendientes</button>
+      <button class="tab" data-t="prox" role="tab">Próximas</button>
+      <button class="tab" data-t="pre" role="tab">Préstamos</button>
+      <button class="tab" data-t="rev" role="tab">Entregas</button>
+      <button class="tab" data-t="dep" role="tab">Depósitos</button>
+      <button class="tab" data-t="blo" role="tab">Bloquear</button>
+    </div>
+  </header>
+  <div class="body" id="contenido"></div>
+</div>
+</div>
+
+<script>
+var PIN='', DATA=null, TAB='pend', REV=null;
+var REBAJOS=[['Salón sucio',10000],['Confeti o decoración en paredes',10000],['Sillas y mesas sin acomodar',5000],['Salida después de las 10 p. m.',5000],['Basura fuera de la bodega',3000]];
+var MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+function $(i){ return document.getElementById(i); }
+function col(n){ return '₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function wa(tel,txt){ var t=String(tel||'').replace(/\D/g,''); if(t.length===8) t='506'+t; return 'https://wa.me/'+t+'?text='+encodeURIComponent(txt); }
+function planta(p){ return p==='alta'?'Planta alta':'Planta baja'; }
+function llamar(fn,args,ok){ var r=google.script.run.withSuccessHandler(function(x){ if(x&&x.ok===false&&x.error){ alertar(x.error); } else ok&&ok(x); }).withFailureHandler(function(e){ alertar('Error de conexión: '+e.message); }); r[fn].apply(r,[PIN].concat(args)); }
+function alertar(m){ var d=document.createElement('div'); d.className='note'; d.textContent=m; $('contenido').prepend(d); setTimeout(function(){ d.remove(); },5000); }
+
+try{ var guardado=localStorage.getItem('pinJunta'); if(guardado){ $('pin').value=guardado; } }catch(e){}
+$('entrar').onclick=function(){
+  PIN=$('pin').value.trim(); $('loginErr').textContent='Entrando…';
+  google.script.run.withSuccessHandler(function(r){
+    if(!r.ok){ $('loginErr').textContent=r.error; return; }
+    try{ localStorage.setItem('pinJunta',PIN); }catch(e){}
+    $('vLogin').classList.add('hidden'); $('vPanel').classList.remove('hidden'); $('quien').textContent='Salón Comunal · '+r.nombre; cargar();
+  }).withFailureHandler(function(){ $('loginErr').textContent='Error de conexión.'; }).entrarPanel(PIN);
+};
+$('pin').addEventListener('keydown',function(e){ if(e.key==='Enter') $('entrar').click(); });
+document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ TAB=this.getAttribute('data-t'); REV=null; document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on',x===t); }); pintar(); }; });
+$('recargar').onclick=cargar;
+$('verResumen').onclick=function(){ TAB='res'; REV=null; document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); }); pintar(); window.scrollTo(0,0); };
+
+function cargar(){ $('contenido').innerHTML='<p class="muted">Cargando…</p>'; llamar('datosPanel',[],function(d){ DATA=d; pintar(); }); }
+
+function pintar(){
+  var c=$('contenido'), rs=DATA.reservas, hoy=DATA.hoy;
+  var pend=rs.filter(function(r){ return r.estado==='pago_reportado'||r.estado==='apartada'; });
+  document.querySelector('.tab[data-t=pend]').textContent='Pendientes'+(pend.length?' ('+pend.length+')':'');
+  var sol=rs.filter(function(r){ return r.estado==='solicitud'; });
+  document.querySelector('.tab[data-t=pre]').textContent='Préstamos'+(sol.length?' ('+sol.length+')':'');
+  if(TAB==='pre') c.innerHTML=vistaPrestamos(sol);
+  if(TAB==='pend') c.innerHTML='<p class="small muted" style="margin:0">Reservas que esperan revisión del pago. Al confirmar, la fecha pasa al calendario.</p>'+(pend.length?pend.map(tarjetaPend).join(''):'<div class="card muted" style="text-align:center">No hay reservas pendientes.</div>');
+  if(TAB==='prox'){ var px=rs.filter(function(r){ return r.estado==='confirmada'&&r.fecha>=hoy; }).sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
+    c.innerHTML='<p class="small muted" style="margin:0">Actividades confirmadas. Revisá que el alquiler esté pagado un día antes.</p>'+(px.length?px.map(tarjetaProx).join(''):'<div class="card muted">No hay actividades próximas.</div>'); }
+  if(TAB==='dep'){ var dp=rs.filter(function(r){ return r.estado==='confirmada'&&r.fecha<=hoy&&r.depositoDevuelto!=='sí'&&esAlquiler(r); });
+    c.innerHTML='<p class="small muted" style="margin:0">Depósitos por devolver. Plazo: 24 horas hábiles después de la entrega del salón.</p>'+(dp.length?dp.map(tarjetaDep).join(''):'<div class="card muted" style="text-align:center">No hay depósitos pendientes.</div>'); }
+  if(TAB==='rev') c.innerHTML=REV?vistaRevision():listaEntregas();
+  if(TAB==='blo') c.innerHTML=vistaBloqueos();
+  if(TAB==='res') c.innerHTML=vistaResumen();
+  enlazar();
+}
+
+function selEncargado(r){ return '<select data-enc="'+r.id+'">'+['<option value="">Sin asignar</option>'].concat(DATA.junta.map(function(n){ return '<option'+(r.encargado===n?' selected':'')+'>'+esc(n)+'</option>'; })).join('')+'</select>'; }
+
+function tarjetaPend(r){
+  var reportado=r.estado==='pago_reportado';
+  var comp=r.comprobanteUrl?'<a href="'+esc(r.comprobanteUrl)+'" target="_blank" style="font-weight:700">Ver comprobante</a>':(r.comprobanteWhatsApp==='sí'?'Enviado por WhatsApp':'Sin comprobante todavía');
+  return '<article class="card"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="small muted">'+esc(r.codigo)+'</div><div style="font-size:18px;font-weight:700;line-height:1.25">'+planta(r.planta)+' · '+esc(r.fechaTexto)+'</div></div><span class="chip '+(reportado?'c-rev':'c-ap')+'">'+(reportado?'Dice que pagó':'Esperando SINPE')+'</span></div>'+
+  '<div class="g2"><div><div class="lab">Responsable</div><b>'+esc(r.nombre)+'</b></div><div><div class="lab">Teléfono</div><b>'+esc(r.telefono)+'</b></div><div><div class="lab">Actividad</div><b>'+esc(r.tipo)+' · '+esc(r.personas)+' pers.</b></div><div><div class="lab">Horario</div><b>'+esc(r.horario)+'</b></div></div>'+
+  (r.asociado==='sí'?'<div class="note"><b>Pidió precio de asociado.</b> Verificá la cédula '+esc(r.cedula)+' en el padrón.</div>':'')+
+  '<div class="small" style="background:var(--bg);border-radius:12px;padding:10px">Depósito '+col(DATA.deposito)+' · '+comp+'</div>'+
+  '<label class="f">Encargado de abrir y cerrar'+selEncargado(r)+'</label>'+
+  '<div class="g2"><button class="btn no" data-rech="'+r.id+'">Rechazar</button><button class="btn ok" data-conf="'+r.id+'">Confirmar pago</button></div></article>';
+}
+
+function esAlquiler(r){ return !r.clase||r.clase==='alquiler'; }
+function etiquetaClase(r){ return r.clase==='prestamo'?'<span class="chip c-ap">Préstamo · '+esc(r.organizacion)+'</span>':(r.clase==='junta'?'<span class="chip c-ap">Beneficio Junta · '+esc(r.miembro)+'</span>':''); }
+function msgPrestamo(r){ return '¡Hola! La Junta Progresista de Barrio Luján APROBÓ el préstamo del Salón Comunal para '+r.organizacion+'.\n\nCódigo: '+r.codigo+'\n'+planta(r.planta)+' · '+r.fechaTexto+'\nHorario: '+r.horario+' (actividad '+r.actividadHoras+')\n\nEl préstamo no tiene costo ni depósito. Les recordamos el compromiso: dejar el salón más limpio de lo que lo recibieron.\n\nSi desean apoyar el mantenimiento del salón, pueden hacer una donación voluntaria por SINPE al '+DATA.sinpe+' o en especie (papel higiénico, desinfectante, cloro u otros insumos de limpieza).\n\n¡Gracias por trabajar por la comunidad!'; }
+function tarjetaProx(r){
+  if(!esAlquiler(r)) return tarjetaProxGratis(r);
+  var pag=r.alquilerPagado==='sí', f=r.fecha.split('-');
+  var msg='¡Hola! Su reserva '+r.codigo+' del Salón Comunal de Barrio Luján está CONFIRMADA.\n\n'+planta(r.planta)+' · '+r.fechaTexto+'\nHorario: '+r.horario+' (actividad '+r.actividadHoras+')\nAlquiler: '+col(r.precio)+', a pagar a más tardar un día antes al SINPE '+DATA.sinpe+'.\n\nGracias, Junta Progresista de Barrio Luján.';
+  return '<article class="card" style="flex-direction:row;align-items:flex-start;gap:12px"><div class="date"><div class="m">'+MES[+f[1]-1]+'</div><div class="d">'+(+f[2])+'</div></div>'+
+  '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="font-weight:700">'+esc(r.tipo)+'</div><div class="small muted">'+planta(r.planta)+' · '+esc(r.nombre)+' · '+esc(r.telefono)+'</div><div class="small muted">'+esc(r.horario)+'</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px"><button class="pill '+(pag?'c-ok':'c-rev')+'" data-alq="'+r.id+'" data-v="'+(pag?'0':'1')+'">'+(pag?'Alquiler pagado':'Alquiler pendiente')+' ('+col(r.precio)+')</button></div>'+
+  '<label class="f">Encargado'+selEncargado(r)+'</label>'+
+  '<a class="btn wa" target="_blank" href="'+esc(wa(r.telefono,msg))+'">Enviar confirmación por WhatsApp</a></div></article>';
+}
+
+function tarjetaProxGratis(r){
+  var f=r.fecha.split('-'), pre=r.clase==='prestamo';
+  return '<article class="card" style="flex-direction:row;align-items:flex-start;gap:12px"><div class="date"><div class="m">'+MES[+f[1]-1]+'</div><div class="d">'+(+f[2])+'</div></div>'+
+  '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="font-weight:700">'+esc(r.tipo)+'</div>'+etiquetaClase(r)+'<div class="small muted">'+planta(r.planta)+' · '+esc(r.nombre)+(r.telefono&&r.telefono!=='no aplica'?' · '+esc(r.telefono):'')+'</div><div class="small muted">'+esc(r.horario)+' · sin costo (equivale a '+col(num(r.valor))+')</div>'+
+  '<label class="f">Encargado'+selEncargado(r)+'</label>'+
+  (pre?campoDonacion(r)+'<a class="btn wa" target="_blank" href="'+esc(wa(r.telefono,msgPrestamo(r)))+'">Enviar aprobación por WhatsApp</a>':'<button class="btn no" data-canc="'+r.id+'">Cancelar esta actividad</button>')+'</div></article>';
+}
+function campoDonacion(r){ return '<label class="f">Donación recibida (opcional)<div style="display:flex;gap:6px"><input type="text" data-dontxt="'+r.id+'" value="'+esc(r.donacion)+'" placeholder="Ej.: ₡5.000 SINPE, o cloro y papel"><button class="btn line" style="width:auto" data-don="'+r.id+'">Guardar</button></div></label>'; }
+function hm(m){ var h=Math.floor(m/60), mm=m%60; return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm+' '+(h<12?'a. m.':(h===12&&mm===0?'m. d.':'p. m.')); }
+function opcHoras(v){ var o=''; for(var t=420;t<=1320;t+=30) o+='<option value="'+t+'"'+(t===v?' selected':'')+'>'+hm(t)+'</option>'; return o; }
+function usadasMiembro(n,anio){ return DATA.reservas.filter(function(r){ return r.clase==='junta'&&r.miembro===n&&String(r.fecha).slice(0,4)===anio&&r.estado!=='rechazada'; }); }
+function tarjetaSolicitud(r){
+  return '<article class="card"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="small muted">'+esc(r.codigo)+'</div><div style="font-size:18px;font-weight:700;line-height:1.25">'+esc(r.organizacion)+'</div><div class="small">'+planta(r.planta)+' · '+esc(r.fechaTexto)+'</div></div><span class="chip c-rev">Por aprobar</span></div>'+
+  '<div class="g2"><div><div class="lab">Responsable</div><b>'+esc(r.nombre)+'</b></div><div><div class="lab">Teléfono</div><b>'+esc(r.telefono)+'</b></div><div><div class="lab">Actividad</div><b>'+esc(r.tipo)+' · '+esc(r.personas)+' pers.</b></div><div><div class="lab">Horario</div><b>'+esc(r.horario)+'</b></div></div>'+
+  '<div class="small" style="background:var(--bg);border-radius:12px;padding:10px"><div class="lab">Beneficio para la comunidad</div>'+esc(r.beneficio)+'</div>'+
+  '<div class="small muted">Sin costo ni depósito. Equivale a un alquiler de '+col(num(r.valor))+'. Ya aceptó el reglamento y el compromiso de dejar el salón más limpio.</div>'+
+  '<label class="f">Encargado de abrir y cerrar'+selEncargado(r)+'</label>'+
+  '<div class="g2"><button class="btn no" data-rechp="'+r.id+'">Rechazar</button><button class="btn ok" data-apr="'+r.id+'">Aprobar préstamo</button></div></article>';
+}
+function vistaPrestamos(sol){
+  var anio=DATA.hoy.slice(0,4), max=DATA.beneficioMax||2;
+  var cont=DATA.junta.map(function(n){ var u=usadasMiembro(n,anio).length; return '<div class="small" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+esc(n)+'</span><b style="color:'+(u>=max?'#8A3A1C':'#2F5D3A')+'">'+u+' de '+max+'</b></div>'; }).join('');
+  var hoyMas1=new Date(DATA.hoy+'T12:00:00'); hoyMas1.setDate(hoyMas1.getDate()+1); var man=hoyMas1.toISOString().slice(0,10);
+  var aprob=DATA.reservas.filter(function(r){ return r.clase==='prestamo'&&r.estado==='confirmada'&&r.fecha<DATA.hoy&&r.fecha>=sumarDias(DATA.hoy,-60); }).sort(function(a,b){ return a.fecha<b.fecha?1:-1; });
+  return '<p class="small muted" style="margin:0">Solicitudes de organizaciones. Se aprueban o rechazan en la sesión de Junta. Mientras están pendientes, la fecha queda apartada.</p>'+
+  (sol.length?sol.map(tarjetaSolicitud).join(''):'<div class="card muted" style="text-align:center">No hay solicitudes de préstamo.</div>')+
+  '<div class="card"><div style="font-weight:700">Actividades de miembros de la Junta</div><p class="small muted" style="margin:0">Cada miembro tiene '+max+' actividades gratis por año. No se acumulan.</p><div><div class="lab">Usadas en '+anio+'</div>'+cont+'</div>'+
+  '<label class="f">Miembro<select id="jMiembro"><option value="">Escogé</option>'+DATA.junta.map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select></label>'+
+  '<div class="g2"><label class="f">Fecha<input type="date" id="jFecha" min="'+man+'"></label><label class="f">Planta<select id="jPlanta"><option value="baja">Planta baja</option><option value="alta">Planta alta</option></select></label>'+
+  '<label class="f">Llegada<select id="jM">'+opcHoras(720)+'</select></label><label class="f">Inicio actividad<select id="jI">'+opcHoras(840)+'</select></label>'+
+  '<label class="f">Fin actividad<select id="jF">'+opcHoras(1200)+'</select></label><label class="f">Salida<select id="jS">'+opcHoras(1320)+'</select></label>'+
+  '<label class="f">Tipo de actividad<input type="text" id="jTipo" placeholder="Ej.: Cumpleaños"></label><label class="f">Personas<input type="text" inputmode="numeric" id="jPers" placeholder="Máx. 40 o 60"></label></div>'+
+  '<label class="f">Encargado de abrir y cerrar<select id="jEnc"><option value="">Sin asignar</option>'+DATA.junta.map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select></label>'+
+  '<button class="btn dark" id="jGuardar">Registrar actividad</button></div>'+
+  (aprob.length?'<div class="card"><div style="font-weight:700">Préstamos recientes · donaciones</div><p class="small muted" style="margin:0">Anotá si la organización dejó alguna donación.</p>'+aprob.map(function(r){ return '<div class="pt"><div class="small"><b>'+esc(r.organizacion)+'</b> · '+esc(r.fechaTexto)+'</div>'+campoDonacion(r)+'</div>'; }).join('')+'</div>':'');
+}
+
+function tarjetaDep(r){
+  var rc=r.recepcion, sug=rc?rc.rebajos:[];
+  var opts=REBAJOS.map(function(x,j){ return '<label class="rb"><input type="checkbox" data-reb="'+r.id+'" data-j="'+j+'"'+(sug.indexOf(j)>=0?' checked':'')+'><span style="flex:1">'+x[0]+'</span><b>−'+col(x[1])+'</b></label>'; }).join('');
+  return '<article class="card" data-card="'+r.id+'"><div><div style="font-weight:700">'+esc(r.tipo)+'</div><div class="small muted">'+planta(r.planta)+' · '+esc(r.fechaTexto)+' · '+esc(r.nombre)+'</div></div>'+
+  resumenRecepcion(r)+'<div class="small">Devolver al SINPE <b>'+esc(r.sinpeDevolucion||r.telefono)+'</b></div><div style="font-weight:700;font-size:14px">Rebajos según la revisión del encargado</div>'+opts+
+  '<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px"><span class="small muted">A devolver</span><span style="font-size:24px;font-weight:700" data-tot="'+r.id+'">'+col(Math.max(DATA.deposito-sug.reduce(function(t,j){ return t+(REBAJOS[j]?REBAJOS[j][1]:0); },0),0))+'</span></div>'+
+  '<button class="btn dark" data-dev="'+r.id+'">Marcar como devuelto</button></article>';
+}
+
+function vistaBloqueos(){
+  var lista=DATA.bloqueos.length?DATA.bloqueos.map(function(b){ return '<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(b.fecha)+'</b> · '+esc(b.planta)+(b.horas?' · '+esc(b.horas):' · todo el día')+' · '+esc(b.motivo)+'</div>'; }).join(''):'<p class="small muted">No hay fechas bloqueadas.</p>';
+  return '<div class="card"><div style="font-weight:700">Bloquear una fecha para actividades de la Junta</div><label class="f">Fecha<input type="date" id="bFecha" min="'+DATA.hoy+'"></label><label class="f">Planta<select id="bPlanta"><option value="ambas">Las dos plantas</option><option value="alta">Planta alta</option><option value="baja">Planta baja</option></select></label><div class="g2"><label class="f">Desde (opcional)<input type="time" id="bDesde" step="1800"></label><label class="f">Hasta (opcional)<input type="time" id="bHasta" step="1800"></label></div><p class="small muted" style="margin:0">Sin horas se bloquea el día completo. Con horas (por ejemplo Aprosan, 09:00 a 12:00) el resto del día se sigue alquilando.</p><label class="f">Motivo<input type="text" id="bMotivo" placeholder="Ej.: Festival navideño"></label><button class="btn dark" id="bGuardar">Bloquear fecha</button></div><div class="card"><div style="font-weight:700">Fechas bloqueadas</div>'+lista+'</div>';
+}
+
+/* ===== Entregas: revisión al entregar y al recibir el salón ===== */
+var MOB={baja:{sillas:40,mesas:8,equipos:'cocina, cámara de frío y congelador'},alta:{sillas:60,mesas:10,equipos:'cocina, microondas, refrigerador y congelador'}};
+function puntos(r,momento){
+  var m=MOB[r.planta]||MOB.alta;
+  var L=[{t:'Pisos barridos y sin manchas',m:'pisos sucios o manchados',reb:0},{t:'Baños limpios',m:'baños sucios',reb:0},{t:'Cocina limpia',m:'cocina sucia',reb:0},
+    {t:m.sillas+' sillas completas y sin daños',m:'faltan sillas o hay sillas dañadas',reb:-1},{t:m.mesas+' mesas completas y sin daños',m:'faltan mesas o hay mesas dañadas',reb:-1},
+    {t:'Funcionan: '+m.equipos,m:'algún equipo de cocina no funciona',reb:-1},{t:'Luces, abanicos y enchufes funcionan',m:'fallas en luces, abanicos o enchufes',reb:-1},
+    {t:'Paredes sin confeti, cinta ni decoración',m:'confeti, cinta o decoración en paredes',reb:1}];
+  if(momento==='recepcion') L=L.concat([{t:'Sillas y mesas acomodadas en su lugar',m:'sillas y mesas sin acomodar',reb:2},{t:'Salieron antes de las 10 p. m.',m:'salieron después de las 10 p. m.',reb:3},{t:'Basura en la bodega de la planta baja',m:'basura fuera de la bodega',reb:4}]);
+  return L;
+}
+function sumarDias(f,n){ var d=new Date(f+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function hora(fh){ return String(fh||'').slice(11); }
+function estadoRev(x,txt){ return x?'<span class="chip c-ok">'+txt+' '+esc(hora(x.fechaHora))+' · '+esc(x.quien)+'</span>':''; }
+
+function listaEntregas(){
+  var hoy=DATA.hoy, desde=sumarDias(hoy,-7), hasta=sumarDias(hoy,3);
+  var ls=DATA.reservas.filter(function(r){ return r.estado==='confirmada'&&r.fecha>=desde&&r.fecha<=hasta&&!r.recepcion; }).sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
+  return '<p class="small muted" style="margin:0">Revisá el salón con el cliente al entregarlo y al recibirlo. Marcá cada punto y tomá fotos: así el depósito se decide con pruebas.</p>'+
+    (ls.length?ls.map(tarjetaEntrega).join(''):'<div class="card muted" style="text-align:center">No hay entregas en estos días.</div>');
+}
+function tarjetaEntrega(r){
+  var f=r.fecha.split('-'), esHoy=r.fecha===DATA.hoy;
+  return '<article class="card" style="flex-direction:row;align-items:flex-start;gap:12px"><div class="date"><div class="m">'+MES[+f[1]-1]+'</div><div class="d">'+(+f[2])+'</div></div>'+
+  '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div><div style="font-weight:700">'+esc(r.tipo)+(esHoy?' <span class="chip c-rev" style="vertical-align:middle">Hoy</span>':'')+'</div><div class="small muted">'+planta(r.planta)+' · '+esc(r.nombre)+' · '+esc(r.horario)+'</div><div class="small muted">Encargado: '+esc(r.encargado||'sin asignar')+'</div></div>'+
+  (r.entrega?estadoRev(r.entrega,'Entregado'):'<button class="btn dark" data-rv="'+r.id+'" data-m="entrega">Entregar el salón</button>')+
+  '<button class="btn '+(r.entrega?'dark':'line')+'" data-rv="'+r.id+'" data-m="recepcion">Recibir el salón</button></div></article>';
+}
+
+function vistaRevision(){
+  var r=REV.r, L=REV.puntos, falt=L.filter(function(p,i){ return REV.marcas[i]===undefined; }).length;
+  var ent=REV.momento==='entrega';
+  var items=L.map(function(p,i){ var v=REV.marcas[i]; return '<div class="pt"><div style="font-weight:600">'+esc(p.t)+'</div><div class="seg"><button data-mk="'+i+'" data-v="1" class="'+(v===true?'sb':'')+'">Bien</button><button data-mk="'+i+'" data-v="0" class="'+(v===false?'sm':'')+'">Hay un problema</button></div></div>'; }).join('');
+  var th=REV.fotos.map(function(f,i){ return '<div style="background-image:url('+f.prev+')"><button data-qf="'+i+'" aria-label="Quitar foto">×</button></div>'; }).join('');
+  return '<button class="pill" id="rvVolver" style="align-self:flex-start;background:#fff;border:1px solid var(--line);min-height:40px;padding:0 14px">‹ Volver</button>'+
+  '<div class="card"><div><div class="small muted">'+esc(r.codigo)+' · '+planta(r.planta)+' · '+esc(r.fechaTexto)+'</div><div style="font-size:20px;font-weight:700">'+(ent?'Entrega del salón':'Recepción del salón')+'</div><div class="small muted">'+esc(r.nombre)+' · '+esc(r.telefono)+'</div></div>'+
+  '<div class="note">'+(ent?'Hacelo con el cliente presente. Si algo ya estaba mal, marcalo y tomale foto: así no se le cobra a él.':'Revisá antes de que el cliente se vaya. Lo que marqués como problema se sugiere como rebajo en Depósitos.')+'</div>'+
+  '<div>'+items+'</div>'+
+  '<div style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">Fotos <span class="small muted" style="font-weight:400">(hasta 8 · del salón completo y de cualquier problema)</span></div>'+(th?'<div class="thumbs">'+th+'</div>':'')+
+  (REV.fotos.length<8?'<label class="btn line" style="cursor:pointer">Tomar o agregar fotos<input type="file" id="rvFotos" accept="image/*" multiple style="display:none"></label>':'')+'</div>'+
+  '<label class="f">Notas (opcional)<textarea id="rvNotas" placeholder="Ej.: una silla con la pata floja, ya estaba así.">'+esc(REV.notas)+'</textarea></label>'+
+  '<div class="small muted" id="rvFalta">'+(falt?'Faltan '+falt+' punto'+(falt>1?'s':'')+' por revisar.':'')+'</div>'+
+  '<button class="btn ok" id="rvGuardar"'+(falt?' disabled':'')+'>'+(ent?'Guardar entrega':'Guardar recepción')+'</button></div>';
+}
+
+function comprimir(file,cb){
+  var img=new Image(), url=URL.createObjectURL(file);
+  img.onload=function(){ var max=1280, w=img.width, h=img.height; if(w>max||h>max){ var k=max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+    var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+    var d=c.toDataURL('image/jpeg',0.72); URL.revokeObjectURL(url); cb(d); };
+  img.onerror=function(){ URL.revokeObjectURL(url); cb(null); };
+  img.src=url;
+}
+
+function guardarRev(btn){
+  var r=REV.r, m=REV.momento, fotos=REV.fotos.slice(), urls=[];
+  REV.notas=$('rvNotas').value;
+  var items=REV.puntos.map(function(p,i){ return {t:p.t,m:p.m,ok:REV.marcas[i]===true}; });
+  var reb=[]; REV.puntos.forEach(function(p,i){ if(REV.marcas[i]===false&&p.reb>=0&&reb.indexOf(p.reb)<0) reb.push(p.reb); });
+  btn.disabled=true;
+  function sig(i){
+    if(i>=fotos.length){ btn.textContent='Guardando…';
+      llamar('guardarRevision',[r.id,m,items,REV.notas,urls,reb],function(x){
+        var rec={fechaHora:x.fechaHora,quien:x.quien,problemas:x.problemas,notas:REV.notas,rebajos:reb,fotos:urls};
+        r[m]=rec; mostrarListo(r,m,rec);
+      }); return; }
+    btn.textContent='Subiendo foto '+(i+1)+' de '+fotos.length+'…';
+    var rr=google.script.run.withSuccessHandler(function(x){ if(x&&x.ok){ urls.push(x.url); sig(i+1); } else { btn.disabled=false; btn.textContent='Reintentar'; alertar((x&&x.error)||'No se pudo subir la foto.'); } })
+      .withFailureHandler(function(){ btn.disabled=false; btn.textContent='Reintentar'; alertar('Se cortó la conexión subiendo las fotos. Probá de nuevo.'); });
+    rr.subirFotoRevision(PIN,r.id,m,i+1,fotos[i].b64);
+  }
+  sig(0);
+}
+
+function mostrarListo(r,m,rec){
+  var ent=m==='entrega', pr=rec.problemas;
+  var msg=ent?('Hola, '+r.nombre.split(' ')[0]+'. Le entregamos el Salón Comunal ('+planta(r.planta).toLowerCase()+') a las '+hora(rec.fechaHora)+'. '+(pr?'Quedó anotado que ya estaba así: '+pr+'. ':'Se entregó todo en orden. ')+'Recuerde dejarlo limpio, con sillas y mesas acomodadas y la basura en la bodega, a más tardar a las 10 p. m. ¡Que disfrute la actividad!')
+    :('Hola, '+r.nombre.split(' ')[0]+'. Recibimos el Salón Comunal a las '+hora(rec.fechaHora)+'. '+(pr?'Se anotaron estas observaciones: '+pr+'. La Junta revisará el depósito y le avisa.':'Todo quedó en orden, ¡muchas gracias! El depósito se le devuelve en un plazo de 24 horas hábiles.'));
+  REV=null;
+  $('contenido').innerHTML='<div class="card" style="text-align:center;align-items:center"><div style="font-size:40px;line-height:1">✓</div><div style="font-size:20px;font-weight:700">'+(ent?'Entrega guardada':'Recepción guardada')+'</div>'+
+    '<div class="small muted">'+(pr?'Con observaciones: '+esc(pr):'Todo en orden')+(rec.fotos.length?' · '+rec.fotos.length+' foto'+(rec.fotos.length>1?'s':''):'')+'</div>'+
+    '<a class="btn wa" target="_blank" href="'+esc(wa(r.telefono,msg))+'">Avisarle al cliente por WhatsApp</a>'+
+    (ent?'':'<button class="btn dark" id="irDep">Ir a devolver el depósito</button>')+
+    '<button class="btn line" id="rvOtra">Volver a Entregas</button></div>';
+  $('rvOtra').onclick=function(){ pintar(); };
+  var d=$('irDep'); if(d) d.onclick=function(){ TAB='dep'; document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-t')==='dep'); }); pintar(); };
+}
+
+function resumenRecepcion(r){
+  var rc=r.recepcion, en=r.entrega;
+  if(!rc) return '<div class="note">El encargado todavía no ha hecho la revisión al recibir el salón.</div>';
+  var fotos=(en?en.fotos:[]).map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank">entrega '+(i+1)+'</a>'; })
+    .concat(rc.fotos.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank">recepción '+(i+1)+'</a>'; }));
+  return '<div class="small" style="background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px">'+
+    '<div><b>Recibido</b> '+esc(rc.fechaHora)+' por '+esc(rc.quien)+'</div>'+
+    (en&&en.problemas?'<div><b>Ya estaba así al entregar:</b> '+esc(en.problemas)+'</div>':'')+
+    '<div><b>Al recibir:</b> '+(rc.problemas?esc(rc.problemas):'todo en orden')+'</div>'+
+    (rc.notas?'<div><b>Notas:</b> '+esc(rc.notas)+'</div>':'')+
+    (fotos.length?'<div><b>Fotos:</b> '+fotos.join(' · ')+'</div>':'')+
+    (rc.rebajos.length?'<div class="muted">Los rebajos marcados abajo salen de esta revisión. Revisalos antes de devolver.</div>':'')+'</div>';
+}
+
+function enlazarRev(c){
+  c.querySelectorAll('[data-rv]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-rv'), m=this.getAttribute('data-m'), r=DATA.reservas.filter(function(x){ return x.id===id; })[0];
+    REV={r:r,momento:m,puntos:puntos(r,m),marcas:{},fotos:[],notas:''}; pintar(); window.scrollTo(0,0); }; });
+  if(!REV) return;
+  var v=$('rvVolver'); if(v) v.onclick=function(){ REV=null; pintar(); };
+  var nt=$('rvNotas'); if(nt) nt.oninput=function(){ REV.notas=this.value; };
+  c.querySelectorAll('[data-mk]').forEach(function(b){ b.onclick=function(){ REV.marcas[+this.getAttribute('data-mk')]=this.getAttribute('data-v')==='1'; var y=window.scrollY; pintar(); window.scrollTo(0,y); }; });
+  c.querySelectorAll('[data-qf]').forEach(function(b){ b.onclick=function(){ REV.fotos.splice(+this.getAttribute('data-qf'),1); var y=window.scrollY; pintar(); window.scrollTo(0,y); }; });
+  var fi=$('rvFotos'); if(fi) fi.onchange=function(){ var fs=[].slice.call(this.files,0,8-REV.fotos.length), pend=fs.length; if(!pend) return;
+    fs.forEach(function(f){ comprimir(f,function(d){ if(d) REV.fotos.push({prev:d,b64:d.split(',')[1]}); if(--pend===0){ var y=window.scrollY; pintar(); window.scrollTo(0,y); } }); }); };
+  var g=$('rvGuardar'); if(g) g.onclick=function(){ guardarRev(this); };
+}
+
+/* ===== Resumen mensual ===== */
+var MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+var MESRES=null;
+function num(v){ var n=Number(String(v==null?'':v).replace(/[^\d]/g,'')); return isNaN(n)?0:n; }
+function nombreMes(k){ var p=k.split('-'); return MESL[+p[1]-1]+' '+p[0]; }
+function calcularMes(k){
+  var rs=DATA.reservas.filter(function(r){ return r.fecha&&r.fecha.slice(0,7)===k; });
+  var conf=rs.filter(function(r){ return r.estado==='confirmada'; });
+  var o={k:k,conf:conf.length,nPre:0,nJun:0,valorDonado:0,rech:rs.filter(function(r){ return r.estado==='rechazada'; }).length,cobrado:0,porCobrar:0,nPorCobrar:0,retenido:0,depPend:0,asoc:0,planta:{alta:0,baja:0},dias:[0,0,0,0,0,0,0],tipos:{},fechas:{}};
+  conf.forEach(function(r){
+    var p=num(r.precio);
+    if(!esAlquiler(r)){ if(r.clase==='prestamo') o.nPre++; else o.nJun++; o.valorDonado+=num(r.valor); }
+    else {
+    if(r.alquilerPagado==='sí') o.cobrado+=p; else { o.porCobrar+=p; o.nPorCobrar++; }
+    if(r.depositoDevuelto==='sí') o.retenido+=Math.max(DATA.deposito-num(r.montoDevuelto),0); else if(r.fecha<=DATA.hoy) o.depPend++;
+    }
+    if(r.asociado==='sí') o.asoc++;
+    o.planta[r.planta==='alta'?'alta':'baja']++;
+    o.dias[new Date(r.fecha+'T12:00:00').getDay()]++;
+    var t=String(r.tipo||'Otro').trim(); t=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase(); o.tipos[t]=(o.tipos[t]||0)+1;
+    o.fechas[r.fecha]=1;
+  });
+  o.diasUsados=Object.keys(o.fechas).length;
+  var p=k.split('-'); o.diasMes=new Date(+p[0],+p[1],0).getDate();
+  return o;
+}
+function mesesDisponibles(){
+  var s={}; DATA.reservas.forEach(function(r){ if(r.fecha) s[r.fecha.slice(0,7)]=1; }); s[DATA.hoy.slice(0,7)]=1;
+  return Object.keys(s).sort().reverse();
+}
+function barras(lista){
+  var max=Math.max.apply(null,lista.map(function(x){ return x[1]; }).concat([1]));
+  return lista.map(function(x){ return '<div style="display:grid;grid-template-columns:96px 1fr 28px;gap:8px;align-items:center;font-size:14px"><span>'+esc(x[0])+'</span><div style="background:var(--bg);border-radius:6px;height:14px"><div style="width:'+Math.round(x[1]/max*100)+'%;height:14px;border-radius:6px;background:#8C6510"></div></div><b style="text-align:right">'+x[1]+'</b></div>'; }).join('');
+}
+function textoInforme(o){
+  var tipos=Object.keys(o.tipos).sort(function(a,b){ return o.tipos[b]-o.tipos[a]; }).map(function(t){ return t+' ('+o.tipos[t]+')'; }).join(', ');
+  return 'Salón Comunal · Resumen de '+nombreMes(o.k)+'\n\n'+
+    '• Actividades confirmadas: '+o.conf+' ('+o.planta.alta+' en planta alta, '+o.planta.baja+' en planta baja)\n'+
+    '• Días con uso: '+o.diasUsados+' de '+o.diasMes+'\n'+
+    '• Alquileres cobrados: '+col(o.cobrado)+'\n'+
+    (o.porCobrar?'• Alquileres por cobrar: '+col(o.porCobrar)+' ('+o.nPorCobrar+')\n':'')+
+    (o.retenido?'• Retenido de depósitos por rebajos: '+col(o.retenido)+'\n':'')+
+    '• Total ingresado: '+col(o.cobrado+o.retenido)+'\n'+
+    (o.nPre?'• Préstamos gratuitos a organizaciones: '+o.nPre+'\n':'')+
+    (o.nJun?'• Actividades de miembros de la Junta: '+o.nJun+'\n':'')+
+    (o.valorDonado?'• Valor del salón aportado a la comunidad: '+col(o.valorDonado)+'\n':'')+
+    (o.asoc?'• Reservas con precio de asociado: '+o.asoc+'\n':'')+
+    (o.rech?'• Reservas rechazadas o vencidas: '+o.rech+'\n':'')+
+    (tipos?'\nTipos de actividad: '+tipos+'.':'');
+}
+function vistaResumen(){
+  var meses=mesesDisponibles(); if(!MESRES||meses.indexOf(MESRES)<0) MESRES=DATA.hoy.slice(0,7);
+  var o=calcularMes(MESRES), futuro=MESRES>DATA.hoy.slice(0,7), actual=MESRES===DATA.hoy.slice(0,7);
+  var sel='<select id="resMes">'+meses.map(function(k){ return '<option value="'+k+'"'+(k===MESRES?' selected':'')+'>'+nombreMes(k).charAt(0).toUpperCase()+nombreMes(k).slice(1)+'</option>'; }).join('')+'</select>';
+  function tile(l,v,s){ return '<div style="background:var(--bg);border-radius:12px;padding:12px"><div class="lab">'+l+'</div><div style="font-size:22px;font-weight:700;line-height:1.2">'+v+'</div>'+(s?'<div class="small muted">'+s+'</div>':'')+'</div>'; }
+  var dias=[1,2,3,4,5,6,0].map(function(d){ return [DIAS[d],o.dias[d]]; });
+  var tipos=Object.keys(o.tipos).sort(function(a,b){ return o.tipos[b]-o.tipos[a]; }).slice(0,6).map(function(t){ return [t,o.tipos[t]]; });
+  return '<p class="small muted" style="margin:0">Números del salón por mes, según las reservas confirmadas en el sistema.</p>'+
+  '<div class="card"><label class="f">Mes'+sel+'</label>'+
+  ((futuro||actual)?'<div class="note">'+(futuro?'Este mes todavía no llega: los números son lo reservado hasta hoy.':'El mes está en curso: los números van a cambiar.')+'</div>':'')+
+  '<div class="g2" style="gap:8px">'+tile('Actividades',o.conf,o.planta.alta+' alta · '+o.planta.baja+' baja')+tile('Días con uso',o.diasUsados+' de '+o.diasMes,'')+
+  tile('Alquileres cobrados',col(o.cobrado),'')+tile('Por cobrar',col(o.porCobrar),o.nPorCobrar?o.nPorCobrar+' alquiler'+(o.nPorCobrar>1?'es':''):'al día')+
+  tile('Retenido de depósitos',col(o.retenido),'por rebajos')+tile('Total ingresado',col(o.cobrado+o.retenido),'')+
+  ((o.nPre||o.nJun)?tile('Préstamos y Junta',o.nPre+o.nJun,o.nPre+' préstamo'+(o.nPre===1?'':'s')+' · '+o.nJun+' de Junta')+tile('Valor aportado',col(o.valorDonado),'lo que habrían pagado'):'')+'</div>'+
+  (o.depPend?'<div class="note">Hay '+o.depPend+' depósito'+(o.depPend>1?'s':'')+' de este mes sin devolver. Revisalos en Depósitos.</div>':'')+
+  '</div>'+
+  (o.conf?'<div class="card"><div style="font-weight:700">Días que más se usan</div>'+barras(dias)+'</div>'+
+  '<div class="card"><div style="font-weight:700">Tipos de actividad</div>'+barras(tipos)+'</div>':'<div class="card muted" style="text-align:center">No hay actividades confirmadas en este mes.</div>')+
+  '<div class="card"><div style="font-weight:700">Para el informe de la Junta</div><pre id="resTxt" style="margin:0;white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);border-radius:12px;padding:12px">'+esc(textoInforme(o))+'</pre>'+
+  '<div class="g2"><button class="btn line" id="resCopiar">Copiar</button><a class="btn wa" target="_blank" href="https://wa.me/?text='+encodeURIComponent(textoInforme(o))+'">Enviar por WhatsApp</a></div></div>';
+}
+function enlazarRes(){
+  var s=$('resMes'); if(s) s.onchange=function(){ MESRES=this.value; pintar(); };
+  var b=$('resCopiar'); if(b) b.onclick=function(){ var t=$('resTxt').textContent, btn=this;
+    function ok(){ btn.textContent='Copiado ✓'; setTimeout(function(){ btn.textContent='Copiar'; },2000); }
+    try{ navigator.clipboard.writeText(t).then(ok,function(){ copiaVieja(t); ok(); }); }catch(e){ copiaVieja(t); ok(); } };
+}
+function copiaVieja(t){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); }
+
+function enlazar(){
+  var c=$('contenido');
+  enlazarRev(c);
+  enlazarRes();
+  c.querySelectorAll('[data-conf]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-conf'), enc=c.querySelector('[data-enc="'+id+'"]').value; this.disabled=true; this.textContent='Confirmando…'; llamar('confirmarReserva',[id,enc],function(){ var r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; r.estado='confirmada'; r.encargado=enc; TAB='prox'; document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-t')==='prox'); }); pintar(); alertar('Confirmada. Ahora enviale la confirmación por WhatsApp.'); }); }; });
+  c.querySelectorAll('[data-rech]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-rech'); var r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; this.disabled=true; llamar('rechazarReserva',[id],function(){ r.estado='rechazada'; pintar(); window.open(wa(r.telefono,'Hola. No pudimos confirmar el pago de la reserva '+r.codigo+' del Salón Comunal, por lo que la fecha quedó libre. Si cree que es un error, escríbanos por aquí.'),'_blank'); }); }; });
+  c.querySelectorAll('[data-enc]').forEach(function(s){ s.onchange=function(){ var id=this.getAttribute('data-enc'), r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; if(r.estado==='confirmada'){ r.encargado=this.value; llamar('cambiarEncargado',[id,this.value],function(){ alertar('Encargado guardado.'); }); } }; });
+  c.querySelectorAll('[data-alq]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-alq'), v=this.getAttribute('data-v')==='1', r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; llamar('marcarAlquiler',[id,v],function(){ r.alquilerPagado=v?'sí':'no'; pintar(); }); }; });
+  c.querySelectorAll('[data-reb]').forEach(function(ch){ ch.onchange=function(){ var id=this.getAttribute('data-reb'), t=0; c.querySelectorAll('[data-reb="'+id+'"]').forEach(function(x){ if(x.checked) t+=REBAJOS[+x.getAttribute('data-j')][1]; }); c.querySelector('[data-tot="'+id+'"]').textContent=col(Math.max(DATA.deposito-t,0)); }; });
+  c.querySelectorAll('[data-dev]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-dev'), r=DATA.reservas.filter(function(x){ return x.id===id; })[0], reb=[], t=0;
+    c.querySelectorAll('[data-reb="'+id+'"]').forEach(function(x){ if(x.checked){ var k=REBAJOS[+x.getAttribute('data-j')]; reb.push(k[0]+' '+col(k[1])); t+=k[1]; } });
+    var monto=Math.max(DATA.deposito-t,0); this.disabled=true;
+    llamar('devolverDeposito',[id,reb,monto],function(){ r.depositoDevuelto='sí'; pintar(); window.open(wa(r.sinpeDevolucion||r.telefono,'Hola. Le devolvimos '+col(monto)+' del depósito del Salón Comunal por SINPE.'+(t?' Se rebajaron '+col(t)+' por: '+reb.join(', ')+'.':'')+' ¡Gracias por cuidar el salón!'),'_blank'); }); }; });
+  c.querySelectorAll('[data-apr]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-apr'), enc=c.querySelector('[data-enc="'+id+'"]').value, r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; this.disabled=true; this.textContent='Aprobando…';
+    llamar('confirmarReserva',[id,enc],function(){ r.estado='confirmada'; r.encargado=enc; pintar(); alertar('Préstamo aprobado y en el calendario.'); window.open(wa(r.telefono,msgPrestamo(r)),'_blank'); }); }; });
+  c.querySelectorAll('[data-rechp]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-rechp'), r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; if(!confirm('¿Rechazar la solicitud de '+r.organizacion+'? La fecha queda libre.')) return; this.disabled=true;
+    llamar('rechazarReserva',[id],function(){ r.estado='rechazada'; pintar(); window.open(wa(r.telefono,'Hola. La Junta Progresista de Barrio Luján revisó la solicitud de préstamo del Salón Comunal ('+r.codigo+', '+r.fechaTexto+') y en esta ocasión no pudo aprobarla. Si desean conversarlo, pueden escribirnos por aquí.'),'_blank'); }); }; });
+  c.querySelectorAll('[data-canc]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-canc'), r=DATA.reservas.filter(function(x){ return x.id===id; })[0]; if(!confirm('¿Cancelar esta actividad? La fecha queda libre y no cuenta para el beneficio.')) return; this.disabled=true;
+    llamar('rechazarReserva',[id],function(){ r.estado='rechazada'; pintar(); alertar('Actividad cancelada.'); }); }; });
+  c.querySelectorAll('[data-don]').forEach(function(b){ b.onclick=function(){ var id=this.getAttribute('data-don'), t=c.querySelector('[data-dontxt="'+id+'"]').value, r=DATA.reservas.filter(function(x){ return x.id===id; })[0], btn=this; btn.disabled=true;
+    llamar('registrarDonacion',[id,t],function(){ r.donacion=t; btn.disabled=false; alertar('Donación anotada.'); }); }; });
+  var jg=$('jGuardar'); if(jg) jg.onclick=function(){ var d={miembro:$('jMiembro').value,fecha:$('jFecha').value,planta:$('jPlanta').value,hMontaje:+$('jM').value,hInicio:+$('jI').value,hFin:+$('jF').value,hSalida:+$('jS').value,tipo:$('jTipo').value,personas:$('jPers').value,encargado:$('jEnc').value};
+    if(!d.miembro||!d.fecha||!d.tipo.trim()||!d.personas){ alertar('Llená miembro, fecha, tipo de actividad y personas.'); return; } var btn=this; btn.disabled=true; btn.textContent='Registrando…';
+    llamar('registrarActividadMiembro',[d],function(x){ cargar(); setTimeout(function(){ alertar('Registrada ('+x.codigo+'). '+d.miembro+' lleva '+x.usadas+' de '+x.max+' este año.'); },1500); }); setTimeout(function(){ if(btn.isConnected){ btn.disabled=false; btn.textContent='Registrar actividad'; } },8000); };
+  var bg=$('bGuardar'); if(bg) bg.onclick=function(){ var f=$('bFecha').value, p=$('bPlanta').value, m=$('bMotivo').value, de=$('bDesde').value, ha=$('bHasta').value; if(!f){ alertar('Escogé la fecha.'); return; } if((de||ha)&&!(de&&ha&&ha>de)){ alertar('Poné las dos horas, y la final después de la inicial.'); return; } this.disabled=true; llamar('bloquearFecha',[f,p,m,de,ha],function(){ DATA.bloqueos.push({fecha:f,planta:p,motivo:m,horas:de?(de+' a '+ha):''}); pintar(); alertar('Fecha bloqueada.'); }); };
+}
+</script>
+</body>
+</html>
