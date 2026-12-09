@@ -293,7 +293,8 @@ function pintar(d){
   ct.push(['mailto:'+correo,'Correo',correo]);
   if(c.facebook) ct.push([c.facebook,'Facebook','Ver página']);
   if(c.instagram) ct.push([c.instagram,'Instagram','Ver perfil']);
-  if(c.direccion||c.mapa) ct.push([c.mapa||'#','Cómo llegar al salón',c.direccion||'Ver mapa']);
+  ct.push(['/ubicacion','Cómo llegar al salón',c.direccion||'Ver mapa']);
+  ct.push(['https://waze.com/ul?ll=9.9255625,-84.0698125&navigate=yes','Waze','Abrir la ubicación']);
   $('contactos').innerHTML=ct.map(function(x){ return '<a class="clink" href="'+esc(x[0])+'" target="_blank"><span>'+esc(x[1])+'</span><span>'+esc(x[2])+'</span></a>'; }).join('');
 
   pintarGaleria();
