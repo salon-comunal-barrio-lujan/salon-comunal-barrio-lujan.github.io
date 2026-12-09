@@ -289,6 +289,8 @@ function pintar(d){
   $('waAsoc').href='https://wa.me/506'+d.whatsapp+'?text='+encodeURIComponent('Hola, quiero información para asociarme a la Junta Progresista de Barrio Luján.');
 
   var ct=[['https://wa.me/506'+d.whatsapp,'WhatsApp',telFmt(d.whatsapp)]];
+  var correo=(c.textos&&c.textos.correo)||'aprogresistablujan@gmail.com';
+  ct.push(['mailto:'+correo,'Correo',correo]);
   if(c.facebook) ct.push([c.facebook,'Facebook','Ver página']);
   if(c.instagram) ct.push([c.instagram,'Instagram','Ver perfil']);
   if(c.direccion||c.mapa) ct.push([c.mapa||'#','Cómo llegar al salón',c.direccion||'Ver mapa']);
