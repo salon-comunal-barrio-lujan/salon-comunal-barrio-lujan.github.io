@@ -87,6 +87,8 @@ nav a:hover{background:var(--bg)}
 .mosaic .more span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(42,33,25,.55);color:#fff;font-weight:700}
 .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .fotos a img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#F3E3D2}
+.videos{display:flex;flex-direction:column;gap:8px}
+.videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#F3E3D2}
 .loading{padding:60px 16px;text-align:center;color:var(--muted)}
 .qs-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}
 .qs-lead{margin:0;font-size:18px;line-height:1.55;color:var(--ink)}
@@ -215,13 +217,15 @@ nav a:hover{background:var(--bg)}
     <div class="eyebrow" id="albFecha"></div>
     <h1 style="font-size:28px;line-height:1.15" id="albTitulo"></h1>
     <p style="margin:0;color:var(--soft);white-space:pre-line" id="albTexto"></p>
+    <div class="videos hidden" id="albVideos"></div>
     <div class="fotos" id="albFotos"></div>
   </div>
 </main>
 </div>
 
 <script>
-var D=null, ANIO='Todos';
+var D=null, ANIO='Todos', PINTADO=false, GAL=false;
+function chica(u,w){ return String(u||'').replace(/sz=w\d+/,'sz=w'+w); }
 /* Textos de "Quiénes somos". Se cambian en la hoja, pestaña Contenido (si la celda está vacía, se usa este). */
 var QS={
   quienes1:'Somos la Junta Progresista de Barrio Luján, una asociación de vecinos que trabaja de manera voluntaria y ad honorem para fortalecer nuestra comunidad.',
@@ -241,17 +245,25 @@ document.addEventListener('click',function(e){
 });
 
 function ir(dest){
-  if(dest==='galeria'){ $('vInicio').classList.add('hidden'); $('vGaleria').classList.remove('hidden'); $('galAlbum').classList.add('hidden'); $('galLista').classList.remove('hidden'); window.scrollTo(0,0); return; }
+  if(dest==='galeria'){ if(!GAL && D){ GAL=true; pintarGaleria(); } $('vInicio').classList.add('hidden'); $('vGaleria').classList.remove('hidden'); $('galAlbum').classList.add('hidden'); $('galLista').classList.remove('hidden'); window.scrollTo(0,0); return; }
   $('vGaleria').classList.add('hidden'); $('vInicio').classList.remove('hidden');
   if(dest==='inicio'){ window.scrollTo(0,0); return; }
   var el=$(dest); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo({top:y,behavior:'smooth'}); }
 }
 
-google.script.run.withSuccessHandler(pintar).withFailureHandler(function(){ $('cargando').textContent='No pudimos cargar la página. Intentá de nuevo en un momento.'; }).obtenerInicio();
+(function(){
+  var copia=null; try{ copia=JSON.parse(localStorage.getItem('inicio')||'null'); }catch(e){}
+  if(copia){ try{ pintar(copia); }catch(e){} }
+  google.script.run.withSuccessHandler(function(d){
+    try{ localStorage.setItem('inicio',JSON.stringify(d)); }catch(e){}
+    pintar(d);
+  }).withFailureHandler(function(){ if(!PINTADO) $('cargando').textContent='No pudimos cargar la página. Intentá de nuevo en un momento.'; }).obtenerInicio();
+})();
 
 function pintar(d){
   D=d; var c=d.contenido;
-  $('cargando').classList.add('hidden'); $('vInicio').classList.remove('hidden');
+  var primera=!PINTADO; PINTADO=true;
+  $('cargando').classList.add('hidden'); if(primera) $('vInicio').classList.remove('hidden');
   if(c.portada){ $('portada').src=c.portada; $('portada').classList.remove('hidden'); }
   $('ubicacion').textContent=c.ubicacion||'';
   var T=c.textos||{}; function tx(k){ return (T[k]&&String(T[k]).trim())||QS[k]; }
@@ -277,7 +289,7 @@ function pintar(d){
   if(d.albumes.length){
     $('bloqueLogros').classList.remove('hidden');
     $('logros').innerHTML=d.albumes.slice(0,4).map(function(a,i){
-      return '<button class="thumb" data-alb="'+i+'"><img src="'+esc(a.fotos[0])+'" alt="'+esc(a.titulo)+'"><b style="font-size:14px;line-height:1.25">'+esc(a.titulo)+'</b><span style="font-size:12px;color:var(--muted)">'+esc(a.fecha)+'</span></button>';
+      return '<button class="thumb" data-alb="'+i+'"><img loading="lazy" src="'+esc(chica(a.fotos[0],600))+'" alt="'+esc(a.titulo)+'"><b style="font-size:14px;line-height:1.25">'+esc(a.titulo)+'</b><span style="font-size:12px;color:var(--muted)">'+esc(a.fecha)+'</span></button>';
     }).join('');
   }
 
@@ -297,9 +309,9 @@ function pintar(d){
   ct.push(['https://waze.com/ul?ll=9.9255625,-84.0698125&navigate=yes','Waze','Abrir la ubicación']);
   $('contactos').innerHTML=ct.map(function(x){ return '<a class="clink" href="'+esc(x[0])+'" target="_blank"><span>'+esc(x[1])+'</span><span>'+esc(x[2])+'</span></a>'; }).join('');
 
-  pintarGaleria();
+  if(GAL || !$('vGaleria').classList.contains('hidden')){ GAL=true; pintarGaleria(); }
   document.querySelectorAll('[data-alb]').forEach(function(b){ b.onclick=function(){ ir('galeria'); abrirAlbum(+this.getAttribute('data-alb')); }; });
-  if(location.hash==='#galeria') ir('galeria');
+  if(primera && location.hash==='#galeria') ir('galeria');
 }
 
 function pintarGaleria(){
@@ -309,8 +321,8 @@ function pintarGaleria(){
   var lista=D.albumes.map(function(a,i){ return [a,i]; }).filter(function(x){ return ANIO==='Todos'||x[0].anio===ANIO; });
   $('galVacia').classList.toggle('hidden',D.albumes.length>0);
   $('albumes').innerHTML=lista.map(function(x){ var a=x[0], f=a.fotos;
-    return '<button class="album" data-ab="'+x[1]+'"><div class="mosaic"><img class="big" src="'+esc(f[0])+'" alt="">'+
-      '<img src="'+esc(f[1]||f[0])+'" alt="">'+'<div class="more"><img src="'+esc(f[2]||f[0])+'" alt="">'+(f.length>3?'<span>+'+(f.length-3)+'</span>':'')+'</div></div>'+
+    return '<button class="album" data-ab="'+x[1]+'"><div class="mosaic"><img class="big" loading="lazy" src="'+esc(chica(f[0],800))+'" alt="">'+
+      '<img loading="lazy" src="'+esc(chica(f[1]||f[0],400))+'" alt="">'+'<div class="more"><img loading="lazy" src="'+esc(chica(f[2]||f[0],400))+'" alt="">'+((f.length+(a.videos||[]).length)>3?'<span>+'+(f.length+(a.videos||[]).length-3)+'</span>':'')+'</div></div>'+
       '<div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px"><div class="eyebrow">'+esc(a.fecha)+'</div><div style="font-size:18px;font-weight:700">'+esc(a.titulo)+'</div>'+(a.resumen?'<div style="font-size:14px;color:var(--soft)">'+esc(a.resumen)+'</div>':'')+'</div></button>';
   }).join('');
   $('albumes').querySelectorAll('[data-ab]').forEach(function(b){ b.onclick=function(){ abrirAlbum(+this.getAttribute('data-ab')); }; });
@@ -319,7 +331,9 @@ function pintarGaleria(){
 function abrirAlbum(i){
   var a=D.albumes[i]; $('galLista').classList.add('hidden'); $('galAlbum').classList.remove('hidden');
   $('albFecha').textContent=a.fecha||''; $('albTitulo').textContent=a.titulo; $('albTexto').textContent=a.texto||a.resumen||'';
-  $('albFotos').innerHTML=a.fotos.map(function(f,k){ return '<a href="'+esc(f.replace(/sz=w\d+/,'sz=w2000'))+'" target="_blank"><img loading="lazy" src="'+esc(f)+'" alt="'+esc(a.titulo)+', foto '+(k+1)+'"></a>'; }).join('');
+  $('albVideos').innerHTML=(a.videos||[]).map(function(v){ return '<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(v)+'/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video: '+esc(a.titulo)+'"></iframe>'; }).join('');
+  $('albVideos').classList.toggle('hidden',!(a.videos||[]).length);
+  $('albFotos').innerHTML=a.fotos.map(function(f,k){ return '<a href="'+esc(chica(f,2000))+'" target="_blank"><img loading="lazy" src="'+esc(chica(f,600))+'" alt="'+esc(a.titulo)+', foto '+(k+1)+'"></a>'; }).join('');
   window.scrollTo(0,0);
 }
 $('volverAlb').onclick=function(){ $('galAlbum').classList.add('hidden'); $('galLista').classList.remove('hidden'); window.scrollTo(0,0); };
